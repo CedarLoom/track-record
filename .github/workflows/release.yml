@@ -28,9 +28,9 @@ jobs:
     if: github.repository == 'CedarLoom/track-record'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # A later push never cancels the upload for the release merge.
+    # Runs on every push and skips a release that has its zip, so a later push or a manual run attaches a missed one.
     concurrency:
-      group: ${{ github.workflow }}-skill-zip-${{ github.sha }}
+      group: ${{ github.workflow }}-skill-zip
       cancel-in-progress: false
     permissions:
       contents: write
@@ -38,16 +38,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Attach the skill zip to the release of this commit
+      - name: Attach the skill zip to the latest release
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          SHA: ${{ github.sha }}
         run: |
           version=$(jq -r '."." // empty' .release-please-manifest.json)
           if [ -z "$version" ]; then echo "No release yet"; exit 0; fi
-          # Only the merge of the release pull request carries the tag v<version>.
-          tagged=$(git ls-remote origin "refs/tags/v$version" | cut -f1)
-          if [ "$tagged" != "$SHA" ]; then echo "No release on $SHA"; exit 0; fi
-          (cd skills && zip -r ../track-record.zip track-record)
-          gh release upload "v$version" track-record.zip --repo "$REPO" --clobber
+          tag="v$version"
+          releases=$(gh release list --repo "$REPO" --limit 100 --json tagName --jq '.[].tagName')
+          if ! grep -Fqx "$tag" <<< "$releases"; then echo "No release $tag yet"; exit 0; fi
+          assets=$(gh release view "$tag" --repo "$REPO" --json assets --jq '.assets[].name')
+          if grep -Fqx track-record.zip <<< "$assets"; then echo "$tag has its zip"; exit 0; fi
+          # The zip holds the skill as tagged, in the folder track-record/.
+          git fetch --depth 1 origin "refs/tags/$tag"
+          git archive --format=zip --prefix=track-record/ -o track-record.zip FETCH_HEAD:skills/track-record
+          gh release upload "$tag" track-record.zip --repo "$REPO" --clobber
