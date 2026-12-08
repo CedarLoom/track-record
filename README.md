@@ -4,6 +4,10 @@ track-record keeps a record of your wins at work in a local folder of Markdown f
 
 It is one skill plugin for Claude Code, Codex and Gemini CLI. track-record is in development and not ready to install yet.
 
+## Disclaimer
+
+track-record helps you write down your own work. It is not legal, HR or career advice, and an entry is only as accurate as the notes behind it. Your files stay on your computer, but your coding agent sends what it reads to its model provider. Keep out what your employer treats as confidential, such as customer data and unreleased plans.
+
 ## License
 
 [MIT](LICENSE)
