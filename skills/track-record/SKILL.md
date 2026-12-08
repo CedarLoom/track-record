@@ -1,6 +1,6 @@
 ---
 name: track-record
-description: Keeps a record of the user's wins at work as Markdown files in ~/track-record/. Use for /track-record <mode>, or when the user wants to log a win, praise or ask from rough notes.
+description: Keeps a record of the user's wins at work as Markdown files in ~/track-record/. Use for /track-record <mode>, when the user wants to log a win, praise or ask from rough notes, or when they want a monthly update from their wins.
 ---
 
 # track-record
