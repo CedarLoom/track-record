@@ -1,0 +1,16 @@
+{
+  "name": "track-record",
+  "owner": {
+    "name": "CedarLoom",
+    "url": "https://github.com/CedarLoom"
+  },
+  "description": "track-record: a record of your wins at work that your agent keeps.",
+  "plugins": [
+    {
+      "name": "track-record",
+      "source": "./",
+      "description": "Keeps a record of your wins at work as local Markdown files, each tied to your company's review criteria, so a monthly update or a promotion case cites dated wins.",
+      "category": "productivity"
+    }
+  ]
+}
