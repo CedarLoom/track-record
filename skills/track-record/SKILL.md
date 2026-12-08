@@ -7,11 +7,11 @@ description: Keeps a record of the user's wins at work as Markdown files in ~/tr
 
 ## Modes
 
-Run `/track-record <mode>` by reading `references/<mode>.md` and following it. Paths in this skill are relative to this file's folder.
+Run `/track-record <mode>` by reading `references/<mode>.md` and following it. Paths in this skill are relative to the folder of this SKILL.md.
 
 - `log`: turn rough notes into entries.
 
-Without a mode, or with one that has no file under `references/`, list the modes above and ask which one to run.
+Without a mode, run `log` when the user gives notes to record. Otherwise, and for a mode with no file under `references/`, list the modes above and ask which one to run.
 
 ## Data folder
 
@@ -20,7 +20,7 @@ The user's data lives in `~/track-record/`:
 - `wins/YYYY-MM.md`: the entries of one month, newest last.
 - `criteria.md`: the company's review criteria, in the format of `assets/criteria-template.md`.
 
-Where no folder persists (claude.ai), return each entry in a code block for the user to paste into its month file, and work without `criteria.md`.
+Where no folder persists (claude.ai), return each entry in a code block, named with its month file, for the user to paste there, and work without `criteria.md`.
 
 ## First run
 
@@ -34,6 +34,6 @@ Every mode follows these rules.
 
 - Write only what the notes, the user's answers or a linked source say. A result, number or praise the user did not give stays out.
 - Keep a number as the user gave it; an estimate keeps its "about".
-- `My part` holds what the user did themselves; work of the team goes to `Result`.
+- Credit the user with what they did themselves, and the team with the rest.
 - Name people by their role, never by their name.
 - Leave a field out rather than guess it.

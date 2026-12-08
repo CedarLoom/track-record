@@ -42,12 +42,14 @@ Source: a link, or "notes"
 
 ## Fields
 
+- `Type` is `win` for work the user did, `praise` for recognition they got, `ask` for something they asked for at work.
 - `Kind` is one of:
   - `delivery`: work shipped or finished.
   - `collaboration`: help, reviews, pairing or mentoring for others.
   - `docs`: writing others use.
   - `company`: work beyond the team, such as hiring, events or process.
   - `learned`: a skill or lesson gained.
+- `My part` holds what the user did themselves; the effect of the work of the team goes to `Result`.
 - `Seen by` names roles, such as "my manager" or "the payments team lead".
 - `Criteria` lists names from the Criteria section of `criteria.md`, comma-separated and spelled as there. It is left out when there is no `criteria.md`.
 - `Source` is a link to the work, or `notes` when the user's notes are the only source.
