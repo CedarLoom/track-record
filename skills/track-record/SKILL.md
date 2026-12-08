@@ -10,6 +10,7 @@ description: Keeps a record of the user's wins at work as Markdown files in ~/tr
 Run `/track-record <mode>` by reading `references/<mode>.md` and following it. Paths in this skill are relative to the folder of this SKILL.md.
 
 - `log`: turn rough notes into entries.
+- `harvest`: draft wins from the user's merged pull requests. Claude Code only.
 
 Without a mode, run `log` when the user gives notes to record. Otherwise, and for a mode with no file under `references/`, list the modes above and ask which one to run.
 
