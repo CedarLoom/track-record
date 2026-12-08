@@ -2,7 +2,37 @@
 
 track-record keeps a record of your wins at work in a local folder of Markdown files, written by your coding agent from your rough notes. Each win names the review criteria of your company that it fits. A monthly update for your manager or a raise or promotion case then cites dated wins instead of what you remember at review time.
 
-It is one skill plugin for Claude Code, Codex and Gemini CLI. track-record is in development and not ready to install yet.
+It is one skill plugin for Claude Code, Codex, Antigravity and the Claude app.
+
+## Install
+
+Claude Code:
+
+```
+/plugin marketplace add CedarLoom/track-record
+/plugin install track-record@track-record
+```
+
+Codex:
+
+```
+codex plugin marketplace add CedarLoom/track-record
+codex plugin add track-record@track-record
+```
+
+Antigravity:
+
+```
+agy plugin install https://github.com/CedarLoom/track-record
+```
+
+Other agents that read skills, with [skills](https://www.npmjs.com/package/skills):
+
+```
+npx skills add CedarLoom/track-record
+```
+
+Claude app: download [track-record.zip](https://github.com/CedarLoom/track-record/releases/latest/download/track-record.zip) from the latest release and upload it as a skill in the app's settings.
 
 ## Disclaimer
 
