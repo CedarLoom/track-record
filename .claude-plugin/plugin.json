@@ -1,6 +1,6 @@
 {
   "name": "track-record",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "description": "Keeps a record of your wins at work as local Markdown files, each tied to your company's review criteria, so a monthly update or a promotion case cites dated wins.",
   "author": {
     "name": "CedarLoom",
