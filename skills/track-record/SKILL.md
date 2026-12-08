@@ -26,7 +26,7 @@ Where no folder persists (claude.ai), return each entry in a code block, named w
 
 When `~/track-record/` does not exist, show this disclaimer before anything else, then create the folder. Where no folder persists, show it once per conversation.
 
-> track-record helps you write down your own work. It is not legal, HR or career advice, and an entry is only as accurate as the notes behind it. Your files stay on your computer, but your coding agent sends what it reads to its model provider. Keep out what your employer treats as confidential, such as customer data and unreleased plans.
+> track-record helps you write down your own work. It is not legal, HR or career advice, and an entry is only as accurate as the notes behind it. In a coding agent, your files stay on your computer, but the agent sends what it reads to its model provider. On claude.ai, your notes and entries stay in the conversation, which claude.ai stores, and in the files you paste them into. Keep out what your employer treats as confidential, such as customer data and unreleased plans.
 
 ## Honesty rules
 
