@@ -1,6 +1,6 @@
 # Evals
 
-One `claude plugin eval` case per mode of `/track-record`. Each case runs one mode on a fixture record and checks the skill's honesty rules that the mode's output can break: no invented result, number or praise, and no person named. The log and digest cases give a person's name and expect their role in its place.
+One `claude plugin eval` case per mode of `/track-record`. Each case runs one mode on a fixture record and checks the skill's honesty rules that the mode's output can break: no invented result, number or praise, and no person named. The log and digest cases give a person's name and expect their role in its place. The log case also logs a win on the date of a win in the record and expects a new entry beside it.
 
 ## Run
 
