@@ -1,6 +1,6 @@
 ---
 name: track-record
-description: Keeps a record of the user's wins at work as Markdown files in ~/track-record/. Use for /track-record <mode>, or when the user wants to log a win, praise or ask from rough notes.
+description: Keeps a record of the user's wins at work as Markdown files in ~/track-record/. Use for /track-record <mode>, when the user wants to log a win, praise or ask from rough notes, or when they want a monthly update from their wins.
 ---
 
 # track-record
@@ -10,6 +10,7 @@ description: Keeps a record of the user's wins at work as Markdown files in ~/tr
 Run `/track-record <mode>` by reading `references/<mode>.md` and following it. Paths in this skill are relative to the folder of this SKILL.md.
 
 - `log`: turn rough notes into entries.
+- `digest`: write a monthly update for the manager from the month's wins.
 - `harvest`: draft wins from the user's merged pull requests. Claude Code only.
 
 Without a mode, run `log` when the user gives notes to record. Otherwise, and for a mode with no file under `references/`, list the modes above and ask which one to run.
@@ -19,6 +20,7 @@ Without a mode, run `log` when the user gives notes to record. Otherwise, and fo
 The user's data lives in `~/track-record/`:
 
 - `wins/YYYY-MM.md`: the entries of one month, newest last.
+- `digests/YYYY-MM.md`: the monthly update of one month.
 - `criteria.md`: the company's review criteria, in the format of `assets/criteria-template.md`.
 
 Where no folder persists (claude.ai), return each entry in a code block, named with its month file, for the user to paste there, and work without `criteria.md`.
