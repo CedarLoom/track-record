@@ -1,6 +1,6 @@
 # track-record
 
-track-record keeps a record of your wins at work in a local folder of Markdown files, written by your coding agent from your rough notes. Each win names the review criteria of your company that it fits. A monthly update for your manager or a raise or promotion case then cites dated wins instead of what you remember at review time.
+track-record keeps a record of your wins at work in a local folder of Markdown files, written by your coding agent from your rough notes. Each win names the review criteria of your company that it fits. A monthly update for your manager, a raise or promotion case or your answers to the company's review form then cite dated wins instead of what you remember at review time.
 
 It is one skill plugin for Claude Code, Codex, Antigravity and the Claude app.
 
