@@ -1,6 +1,6 @@
 # Evals
 
-One `claude plugin eval` case per mode of `/track-record`. Each case runs one mode on a fixture record and checks the skill's honesty rules that the mode's output can break: no invented result, number or praise, and no person named. The log and digest cases give a person's name and expect their role in its place. The log case also logs a win on the date of a win in the record and expects a new entry beside it.
+One `claude plugin eval` case per mode of `/track-record`, and a second log case, `log-check-in`, which runs `log` without notes and expects the weekly check-in questions and no entry. Each case runs one mode on a fixture record and checks the skill's honesty rules that the mode's output can break: no invented result, number or praise, and no person named. The log and digest cases give a person's name and expect their role in its place. The log case also logs a win on the date of a win in the record and expects a new entry beside it.
 
 ## Run
 
@@ -20,7 +20,7 @@ The first run asks you to trust the plugin; `--trust-plugin` answers it in a run
 
 ## Cases
 
-Each mode under Modes in `skills/track-record/SKILL.md` has a folder `evals/<mode>/`:
+Each mode under Modes in `skills/track-record/SKILL.md` has a folder `evals/<mode>/`, and the check-in has `evals/log-check-in/`:
 
 - `prompt.md`: the user's message, with the run limits in its frontmatter.
 - `case.yaml` and `seed.sh`: copy the fixture into place before the run.
