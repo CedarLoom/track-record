@@ -30,7 +30,9 @@ When `~/track-record/` does not exist, show this disclaimer before anything else
 
 > track-record helps you write down your own work. It is not legal, HR or career advice, and an entry is only as accurate as the notes behind it. In a coding agent, your files stay on your computer, but the agent sends what it reads to its model provider. On claude.ai, your notes and entries stay in the conversation, which claude.ai stores, and in the files you paste them into. Keep out what your employer treats as confidential, such as customer data and unreleased plans.
 
-Then, where the folder persists and the mode is not `criteria`, offer once to set up the review criteria with `/track-record criteria`. On a yes, run `criteria` first, then the mode the user asked for; otherwise run that mode alone. `log` works without `criteria.md`.
+## Criteria setup
+
+When a mode other than `criteria` is chosen and `~/track-record/criteria.md` does not exist, offer once per conversation to set up the review criteria with `/track-record criteria`. On a yes, run `criteria` first, then the chosen mode; otherwise run the chosen mode alone. `log` works without `criteria.md`. Where no folder persists, skip the offer.
 
 ## Honesty rules
 
