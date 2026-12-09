@@ -13,6 +13,7 @@ Run `/track-record <mode>` by reading `references/<mode>.md` and following it. P
 - `digest`: write a monthly update for the manager from the month's wins.
 - `harvest`: draft wins from the user's merged pull requests. Claude Code only.
 - `criteria`: fill `criteria.md` with the company's review criteria, from a second-brain vault or the user's documents.
+- `next`: rate the evidence for each criterion of the target level as strong, thin or missing, and suggest the next steps.
 
 Without a mode, run `log` when the user gives notes to record. Otherwise, and for a mode with no file under `references/`, list the modes above and ask which one to run.
 
