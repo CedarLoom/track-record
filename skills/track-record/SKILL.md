@@ -12,6 +12,7 @@ Run `/track-record <mode>` by reading `references/<mode>.md` and following it. P
 - `log`: turn rough notes into entries, with candidate wins from a second-brain vault.
 - `digest`: write a monthly update for the manager from the month's wins.
 - `harvest`: draft wins from the user's merged pull requests. Claude Code only.
+- `challenge`: test wins the way a manager would, for one entry, a month or `case`.
 - `criteria`: fill `criteria.md` with the company's review criteria, from a second-brain vault or the user's documents.
 
 Without a mode, run `log` when the user gives notes to record. Otherwise, and for a mode with no file under `references/`, list the modes above and ask which one to run.
