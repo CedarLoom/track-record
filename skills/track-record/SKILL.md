@@ -11,6 +11,7 @@ Run `/track-record <mode>` by reading `references/<mode>.md` and following it. P
 
 - `log`: turn rough notes into entries.
 - `harvest`: draft wins from the user's merged pull requests. Claude Code only.
+- `challenge`: test wins the way a manager would, for one entry, a month or `case`.
 
 Without a mode, run `log` when the user gives notes to record. Otherwise, and for a mode with no file under `references/`, list the modes above and ask which one to run.
 
