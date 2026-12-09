@@ -1,0 +1,110 @@
+# case
+
+Build a raise or promotion case from dated wins. It writes two files: `~/track-record/case/<period>.md`, the page the manager can take upward, and `~/track-record/case/<period>-prep.md`, the user's private prep.
+
+- Every claim about the user's work cites a dated win as `YYYY-MM-DD Title`, and says no more than the win's Result and My part lines.
+- The manager page holds no gap, timing, script, fallback ask or verdict: those go to the prep file alone.
+- The skill supplies no pay numbers. Pay data and the asked amount come from the user alone.
+
+1. Where no folder persists, tell the user this mode needs a local folder and stop. Read `assets/win-template.md`, `assets/criteria-template.md` and `~/track-record/criteria.md` when it exists.
+2. Take the target and the period from the argument, as in `/track-record case promotion 2027-03`.
+   - Target: `raise` or `promotion`. Without one, ask which.
+   - Period: the year and month of the review the case is for, as `YYYY-MM`. Without one, take the month of the next review date after today in `criteria.md`. Without that, ask for it.
+   - Promotion needs `criteria.md` with a `Target:` line under Levels and at least one criterion. Without them, say which is missing and stop. Offer `/track-record criteria` to set it up, unless the user declined it in this conversation.
+3. For a raise, ask in one message for:
+   - the job scope when the current pay was set, such as at hire or at the last raise, and the date it was set;
+   - the job scope now;
+   - pay data for the role, each figure with its source and date, or that the user has none;
+   - the ask: the amount or percent, and the date it should take effect.
+
+   Use only the user's answers: invent no scope, figure, source, date or amount. The step is done when each item is answered or declined. A declined ask leaves the case without an ask; tell the user a raise case needs one.
+4. Take the wins: the entries of Type `win` in the month files of `~/track-record/wins/`, dated up to today.
+   - Raise: dated on or after the date the current pay was set. Without that date, every win.
+   - Promotion: dated on or after the latest review date on or before today in `criteria.md`. Without one, every win; tell the user so.
+
+   A win counts for a criterion when its Criteria line names the criterion as `criteria.md` spells it. With no win taken, say so, suggest `/track-record log` and stop.
+5. Draft the manager page.
+   - Promotion: one section per criterion of `criteria.md` with at least one counting win, in the order of `criteria.md`. Each section gives the criterion's `Target level:` expectation and cites its wins, oldest first. A criterion without a win stays off the page and becomes a gap.
+   - Raise: "The job grew" sets the scope when the pay was set beside the scope now, in the user's words. Each part of the scope now cites the wins that show it; a part with no win stays off the page and becomes a gap. "Impact" cites each win with a number in its Result, oldest first, with its criterion names that `criteria.md` lists. "Market" gives each pay figure with its source and date; without pay data, leave the section out.
+   - The ask: for a raise, the user's amount or percent and its start date; for a promotion, the target level from `criteria.md` at the review of the period.
+6. Run steps 3 to 5 of `references/challenge.md` on every win the draft cites, the challenge of the `case` scope. Offer no rewrite here: name `/track-record challenge <title>` for a win the user wants to sharpen.
+7. Draft the prep file:
+   - Gaps. Promotion: each criterion without a win, with its `Target level:` expectation. Raise: each part of the scope now without a win, each taken win left out of Impact for lack of a number, and missing pay data.
+   - Timing: the review dates of the period's month in `criteria.md`, and the date to hand the manager the page: two weeks before the earliest of them. Without such a date, tell the user to ask the manager when the decisions for the period are made.
+   - Conversation script: an opening line, the ask, the two or three wins with the strongest Result, and a closing question on what the manager needs to take the case upward. First person, in the user's voice, with no claim beyond the page.
+   - Fallback asks after a "not now": what the manager would need to see, and by when; a written date to decide again; for each gap, a project or task that would add evidence. Each with the date to ask by. No pay number of the skill's own.
+   - Challenge: the result of step 6 per cited win, oldest first, with its "Your manager asks" lines as the pushbacks to expect.
+8. Show both drafts. Name people by role, never by name. Write them in these formats, leaving out a section with no line:
+
+   Manager page, promotion:
+
+   ```
+   # Promotion case: target level, review YYYY-MM
+
+   Ask: promotion from current level to target level at the YYYY-MM review.
+
+   ## Criterion name
+
+   Target level: the expectation.
+
+   - YYYY-MM-DD Title: the Result. My part: the My part.
+   ```
+
+   Manager page, raise:
+
+   ```
+   # Raise case, review YYYY-MM
+
+   Ask: the amount or percent, starting YYYY-MM-DD.
+
+   ## The job grew
+
+   When my pay was set (YYYY-MM-DD): the scope then.
+
+   - A part of the scope now: YYYY-MM-DD Title
+
+   ## Impact
+
+   - YYYY-MM-DD Title: the Result. My part: the My part. (Criterion name)
+
+   ## Market
+
+   - The figure: source, YYYY-MM-DD
+   ```
+
+   Prep file:
+
+   ```
+   # Prep: target, review YYYY-MM
+
+   Private: for me alone, not for the manager.
+
+   ## Gaps
+
+   - The gap. For a criterion: Target level: the expectation.
+
+   ## Timing
+
+   - YYYY-MM-DD: the review, calibration or promotion round
+   - YYYY-MM-DD: hand the manager the page
+
+   ## Conversation script
+
+   1. Opening line.
+   2. The ask.
+   3. YYYY-MM-DD Title: the Result.
+   4. Closing question.
+
+   ## If the answer is "not now"
+
+   - By YYYY-MM-DD: the fallback ask.
+
+   ## Challenge
+
+   ### YYYY-MM-DD Title of the entry
+   The block of step 5 of references/challenge.md.
+   ```
+
+9. Save after the user's yes to `~/track-record/case/<period>.md` and `~/track-record/case/<period>-prep.md`, and create the folder when missing. When either file exists, show it and replace it only after the user confirms. Leave the entries in `wins/` as they are.
+
+   Tell the user the page is for the manager to take upward, and the prep file is for them alone.
