@@ -15,7 +15,7 @@ Show where the evidence for the target level is strong, thin or missing, and sug
    - thin: one win, or wins without a Result;
    - missing: no win. A missing criterion is a gap.
 5. Read the `Seen by` lines of the entries taken in step 3, of every Type. Keep the roles that sit above the user's manager, such as "my skip-level manager", "the director of engineering" or "the CTO". Leave out the manager, peers, the user's team and a person given without a role.
-6. Suggest at most three steps, gaps first, then thin criteria, then, when no one above the manager has seen an entry in this period, visibility above the manager.
+6. Suggest at most three steps, gaps first, then thin criteria, then, when no entry records a role above the manager in this period and step 3 took a win, visibility above the manager.
    - Each step is one sentence: what to ask the manager for, such as a project, feedback or the chance to present work, and to which criterion it adds evidence.
    - A visibility step asks the manager who above them should see a cited win. It names no role the entries lack and needs no criterion.
    - Every step runs through the manager: the user asks the manager, never someone else directly.
@@ -50,4 +50,4 @@ Show where the evidence for the target level is strong, thin or missing, and sug
    1. By YYYY-MM-DD: ask your manager for the ask, for Criterion name.
    ```
 
-   Without a next review date, leave out "Next review". Without a review date on or before today, "Since YYYY-MM-DD, the last review." reads "Since the first entry; no past review date in criteria.md." With no role above the manager in the entries, write "No one above the manager has seen an entry in this period." under Seen above the manager.
+   Without a next review date, leave out "Next review". Without a review date on or before today, "Since YYYY-MM-DD, the last review." reads "Since the first entry; no past review date in criteria.md." With no role above the manager in the entries, write "No entry records a role above the manager in this period." under Seen above the manager.
