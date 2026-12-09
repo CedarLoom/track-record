@@ -22,5 +22,5 @@ Turn the user's rough notes into entries.
    - When unsure whether two entries record the same event, write the new one.
    - Insert the entry at its date position, newest last, and leave every existing entry as it is.
 
-   Show the user the entries as written.
+   Show the user the entries as written, each with the month file it went to.
 6. When `references/challenge.md` exists, suggest `/track-record challenge <title>` for a win without a Result, with that win's title.
