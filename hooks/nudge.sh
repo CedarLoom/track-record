@@ -18,7 +18,7 @@ thin_review() {
   set -- $(awk -v today="$today" -v near="$near" '
     BEGIN { next_ = "9999-99-99"; last = "0000-00-00" }
     { sub(/\r$/, "") }
-    /^## / { inside = ($0 == "## Review dates") }
+    /^## / { inside = ($0 ~ /^## Review dates[ \t]*$/) }
     inside && /^- [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/ {
       d = substr($0, 3, 10)
       if (d >= today && d < next_) next_ = d
@@ -32,7 +32,7 @@ thin_review() {
   count=$(find -L "$wins" -type f -name '*.md' -exec awk 1 {} + | awk -v last="$2" '
     { sub(/\r$/, "") }
     /^### / { d = substr($0, 5, 10) }
-    $0 == "Type: win" && d ~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/ && d >= last { n++ }
+    /^Type: win[ \t]*$/ && d ~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/ && d >= last { n++ }
     END { print n + 0 }
   ')
   [ "$count" -ge 3 ] || echo "$1"
