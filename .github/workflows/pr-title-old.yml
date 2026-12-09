@@ -1,0 +1,20 @@
+name: PR title (old)
+
+# Reports the required check `conventional / conventional` beside `conventional / pr-title` of pr-title.yml. It goes
+# together with that required check. The workflow name differs from pr-title.yml, so their concurrency groups differ.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conventional:
+    if: github.repository == 'CedarLoom/track-record'
+    uses: CedarLoom/.github/.github/workflows/reusable-pr-title.yml@369eb97bc09399c3986bd7550fa49c580804f29c # v1.0.0
+    permissions:
+      pull-requests: read
