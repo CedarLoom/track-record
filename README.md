@@ -34,6 +34,29 @@ npx skills add CedarLoom/track-record
 
 Claude app: download [track-record.zip](https://github.com/CedarLoom/track-record/releases/latest/download/track-record.zip) from the latest release and upload it as a skill in the app's settings.
 
+## Modes
+
+Run `/track-record <mode>`:
+
+- `log`: turn rough notes into entries, with candidate wins from a second-brain vault.
+- `digest`: write a monthly update for your manager from the month's wins.
+- `harvest`: draft wins from your merged pull requests. Claude Code only.
+- `challenge`: test wins the way a manager would, for one entry, a month or `case`.
+- `criteria`: fill `criteria.md` with your company's review criteria, from a second-brain vault or your documents.
+- `case`: build a raise or promotion case for your manager, with a private prep file, or answers to the company's review form.
+- `next`: rate the evidence for each criterion of your target level as strong, thin or missing, and suggest the next steps.
+
+Without a mode, `/track-record` runs `log` when you give it notes, and otherwise lists the modes and asks which one to run.
+
+## Quick start
+
+A first week:
+
+1. Monday, after something went well, log it from your notes: `/track-record log fixed the flaky deploy, releases no longer need a rerun`. The first run shows the disclaimer below and creates `~/track-record/`. It also offers to set up your review criteria once.
+2. Tuesday, set up the criteria from your company's review framework: `/track-record criteria`, then give it the document. Later entries name the criteria they fit.
+3. Through the week, run `/track-record log` with each win, or once on Friday with the week's notes.
+4. At month end, write the update for your manager: `/track-record digest`.
+
 ## Reminders
 
 In Claude Code, the plugin checks your record when a new session starts and shows at most one line:
@@ -47,6 +70,26 @@ The check only reads your files and never logs a win itself: a win is written on
 Codex, Antigravity and the Claude app show no reminder.
 
 On Windows, Claude Code runs the check in Git Bash, which comes with Git for Windows. Without Git Bash, the check cannot run, so no reminder appears and Claude Code may report a failed hook at session start.
+
+## Your data
+
+Your record is plain Markdown in `~/track-record/` in your home folder, outside any repository:
+
+- `wins/YYYY-MM.md`: the entries of one month.
+- `digests/YYYY-MM.md`: the update of one month.
+- `case/`: your raise or promotion cases, prep files and review form answers.
+- `criteria.md`: your company's review criteria.
+
+The plugin keeps no other copy, so this folder is your only record. Deleting it deletes your record. In the Claude app, no folder persists: each entry comes back in a code block for you to paste into your own file.
+
+To back up or sync the record, keep it in a folder that your backup or sync tool covers and link it back. On macOS or Linux:
+
+```
+mv ~/track-record ~/Sync/track-record
+ln -s ~/Sync/track-record ~/track-record
+```
+
+Replace `~/Sync` with that folder. The plugin and the reminder check follow the link.
 
 ## Disclaimer
 
