@@ -1,7 +1,8 @@
 #!/bin/sh
 # Tests hooks/nudge.sh against fixture homes: the missing wins folder, both sides of the 7-day boundary,
 # a linked wins folder, an empty one, and the review reminder: both sides of the 14-day and 3-win
-# thresholds, wins dated before the last review, and its silence file.
+# thresholds, wins dated before and on the last review, Windows line endings, month files without a
+# final newline, and its silence file.
 set -eu
 export TZ=UTC
 nudge="$(cd "$(dirname "$0")/.." && pwd)/hooks/nudge.sh"
@@ -37,13 +38,15 @@ check() {
 }
 
 # Writes a home at $1 whose criteria.md has a review $2 days ahead and one 30 days ago, with a stale
-# month file of one win dated on the past review and $3 entries of type $4 dated after it.
+# month file of a win the day before the past review, one on it and $3 entries of type $4 after it.
+# The two wins up to the past review count as one.
 review_home() {
   mkdir -p "$1/track-record/wins"
   printf '# Review criteria\n\n## Review dates\n\n- %s: mid-year review\n- %s: year-end review\n\n## Criteria\n' \
     "$(day -30)" "$(day "$2")" > "$1/track-record/criteria.md"
   month="$1/track-record/wins/2026-01.md"
-  printf '### %s On the review day\nType: win\nKind: delivery\nSource: notes\n' "$(day -30)" > "$month"
+  printf '### %s Before the review day\nType: win\nKind: delivery\nSource: notes\n' "$(day -31)" > "$month"
+  printf '\n### %s On the review day\nType: win\nKind: delivery\nSource: notes\n' "$(day -30)" >> "$month"
   i=0
   while [ "$i" -lt "$3" ]; do
     printf '\n### %s Entry %s\nType: %s\nKind: delivery\nSource: notes\n' "$(day -2)" "$i" "$4" >> "$month"
@@ -77,14 +80,28 @@ check "$tmp/empty" "$reminder" "an empty wins folder prints the reminder"
 
 review="{\"systemMessage\": \"track-record: review on $(day 14) and fewer than 3 wins logged since the last one. Ask Claude to log this week's wins into ~/track-record/wins/. Silence this for good: touch ~/track-record/no-review-nudge\"}"
 
-review_home "$tmp/thin" 14 2 win
-check "$tmp/thin" "$review" "a review in 14 days with 2 wins after the last review prints only the review reminder"
+review_home "$tmp/thin" 14 1 win
+check "$tmp/thin" "$review" "a review in 14 days with 2 wins since the last review prints only the review reminder"
 
 review_home "$tmp/praise" 14 3 praise
 check "$tmp/praise" "$review" "praise entries after the last review count as no wins"
 
-review_home "$tmp/full" 14 3 win
-check "$tmp/full" "$reminder" "a review in 14 days with 3 wins after the last review prints the weekly reminder"
+review_home "$tmp/full" 14 2 win
+check "$tmp/full" "$reminder" "a review in 14 days with 3 wins since the last review prints the weekly reminder"
+
+review_home "$tmp/crlf" 14 1 win
+for f in "$tmp/crlf/track-record/criteria.md" "$tmp/crlf/track-record/wins/2026-01.md"; do
+  awk '{ printf "%s\r\n", $0 }' "$f" > "$f.crlf" && mv "$f.crlf" "$f"
+done
+check "$tmp/crlf" "$review" "criteria.md and a month file with Windows line endings print the review reminder"
+
+# Two month files without a final newline, each with recent wins first and an old one last: 3 recent
+# wins in all, whichever file comes first.
+review_home "$tmp/joined" 14 0 win
+rm "$tmp/joined/track-record/wins/2026-01.md"
+printf '### %s Recent\nType: win\n\n### %s Old\nType: win' "$(day -2)" "$(day -60)" > "$tmp/joined/track-record/wins/2026-01.md"
+printf '### %s Recent\nType: win\n\n### %s Recent\nType: win\n\n### %s Old\nType: win' "$(day -2)" "$(day -2)" "$(day -60)" > "$tmp/joined/track-record/wins/2026-02.md"
+check "$tmp/joined" "" "3 wins across month files without a final newline print nothing"
 
 review_home "$tmp/far" 15 0 win
 check "$tmp/far" "$reminder" "a review in 15 days prints the weekly reminder"
