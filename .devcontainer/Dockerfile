@@ -4,7 +4,7 @@ FROM docker.io/rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d35
 FROM ghcr.io/zizmorcore/zizmor:1.31.1@sha256:42d409dbb851d4c5d35a058cf042b828bea1e3f2884378c526eb0974780e18d9 AS zizmor
 
 FROM docker.io/library/debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
-# actionlint and shellcheck are static binaries; zizmor needs only glibc 2.18 or later.
+# actionlint and shellcheck are static binaries; zizmor needs glibc 2.28 or later and libgcc_s.
 COPY --from=actionlint /usr/local/bin/actionlint /usr/local/bin/shellcheck /usr/local/bin/
 COPY --from=zizmor /usr/bin/zizmor /usr/local/bin/zizmor
 # uid 1000: devcontainer.json maps the host user to it, so the project mount stays writable.

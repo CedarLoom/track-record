@@ -1,9 +1,10 @@
 {
   "name": "track-record",
   "build": { "dockerfile": "Dockerfile" },
-  // Only the project is mounted; the shared SELinux label lets containers of other checkouts use their own mounts.
-  // actionlint needs only the .git entry to find the project, so the git metadata of a worktree stays outside.
+  // Only the project is mounted, with a shared SELinux label (z). Its .git entry, a folder in a clone and a file in a
+  // worktree, is mounted read-only over it: git config or hooks written in the container would run on the host.
   "workspaceMount": "type=bind,source=${localWorkspaceFolder},target=/workspace,relabel=shared",
+  "mounts": ["type=bind,source=${localWorkspaceFolder}/.git,target=/workspace/.git,readonly=true,relabel=shared"],
   "workspaceFolder": "/workspace",
   // Rootless Podman: the host user becomes the container user dev (uid 1000). Core dumps are off.
   "runArgs": ["--userns=keep-id:uid=1000,gid=1000", "--ulimit=core=0"],

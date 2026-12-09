@@ -2,7 +2,7 @@
 
 ## Commands
 
-- The dev container in `.devcontainer/` holds the tools of these commands. Start it with `devcontainer up --docker-path podman --workspace-folder .`, then run a command with `devcontainer exec --docker-path podman --workspace-folder . <command>`. Git runs on the host.
+- The dev container in `.devcontainer/` holds the tools of these commands. Start it with `devcontainer up --docker-path podman --workspace-folder .`, then run a command with `devcontainer exec --docker-path podman --workspace-folder . sh -c '<command>'`. Git runs on the host.
 - `actionlint && zizmor .github`: the changed-files check, the lint and audit of the workflows and the Dependabot config. CI runs both in `.github/workflows/checks.yml`.
 - `sh test/nudge.test.sh`: the test of the reminder hook `hooks/nudge.sh`. CI runs it in `.github/workflows/checks.yml`.
 - Before every push, after your last edit: run the changed-files check that Commands names, and the reminder hook test when `hooks/` or `test/` changed. Never use `--no-verify`.
