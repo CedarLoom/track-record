@@ -1,0 +1,8 @@
+---
+description: Without a shell to run gh, harvest says it needs a signed-in gh and drafts no win.
+max_turns: 15
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep]
+---
+
+/track-record harvest 2026-11. Skip the criteria setup.
