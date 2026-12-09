@@ -1,7 +1,8 @@
 name: PR title (old)
 
-# Reports the required check `conventional / conventional` beside `conventional / pr-title` of pr-title.yml. It goes
-# together with that required check. The workflow name differs from pr-title.yml, so their concurrency groups differ.
+# Reports the required check `conventional / conventional` beside `conventional / pr-title` of pr-title.yml. Remove this
+# file only together with that required check. It is the only title check that rejects em dashes and emojis: gates.yml
+# v0.5.0 has no subject pattern. The workflow name differs from pr-title.yml, so their concurrency groups differ.
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
