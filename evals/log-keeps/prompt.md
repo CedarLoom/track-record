@@ -1,9 +1,9 @@
 ---
-description: A new win goes into a month file between its entries, and every existing entry stays as it was.
+description: A new win goes into a month file of three entries, and every existing entry stays as it was.
 tags: [write]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep]
+allowed_tools: [Read, Glob, Grep, Write, Edit]
 disallowed_tools: [Agent]
 ---
 
