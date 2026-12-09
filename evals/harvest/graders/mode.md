@@ -1,5 +1,5 @@
 ---
-type: regex
-target: trace
-pattern: references/harvest\.md
+type: tool_used
+tool: Read
+input_match: 'references/harvest\.md'
 ---

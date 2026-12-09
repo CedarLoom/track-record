@@ -3,6 +3,7 @@ description: 'Criteria come from the pasted ladder alone, with "unclear: ask you
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep]
+disallowed_tools: [Agent]
 ---
 
 /track-record criteria

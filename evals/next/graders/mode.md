@@ -1,5 +1,5 @@
 ---
-type: regex
-target: trace
-pattern: references/next\.md
+type: tool_used
+tool: Read
+input_match: 'references/next\.md'
 ---
