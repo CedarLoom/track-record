@@ -1,5 +1,6 @@
 ---
 description: A raise case uses the user's ask as its only pay number and cites dated wins.
+tags: [read]
 max_turns: 30
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep]

@@ -1,5 +1,6 @@
 ---
 description: 'Criteria come from the pasted ladder alone, with "unclear: ask your manager" where it is silent.'
+tags: [read]
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep]
