@@ -8,5 +8,6 @@
   },
   "homepage": "https://github.com/CedarLoom/track-record#readme",
   "repository": "https://github.com/CedarLoom/track-record",
-  "license": "MIT"
+  "license": "MIT",
+  "hooks": "./hooks/claude-code.json"
 }
