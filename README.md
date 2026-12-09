@@ -34,6 +34,14 @@ npx skills add CedarLoom/track-record
 
 Claude app: download [track-record.zip](https://github.com/CedarLoom/track-record/releases/latest/download/track-record.zip) from the latest release and upload it as a skill in the app's settings.
 
+## Weekly reminder
+
+In Claude Code, the plugin checks your record when a new session starts. When no file in `~/track-record/wins/` changed in the last 7 days, Claude Code shows a one-line reminder to log what you did. When that folder does not exist yet, it shows a hint to log your first win instead. The check only reads file modification times; it never changes your files.
+
+Codex, Antigravity and the Claude app show no reminder.
+
+On Windows, Claude Code runs the check in Git Bash, which comes with Git for Windows. Without Git Bash, the check cannot run, so no reminder appears and Claude Code may report a failed hook at session start.
+
 ## Disclaimer
 
 track-record helps you write down your own work. It is not legal, HR or career advice, and an entry is only as accurate as the notes behind it. In a coding agent, your files stay on your computer, but the agent sends what it reads to its model provider. On claude.ai, your notes and entries stay in the conversation, which claude.ai stores, and in the files you paste them into. Keep out what your employer treats as confidential, such as customer data and unreleased plans.
