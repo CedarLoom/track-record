@@ -16,4 +16,4 @@ Turn the user's rough notes into entries.
    - Insert the entry at its date position, newest last, and leave every existing entry as it is.
 
    Show the user the entries as written.
-5. When `references/challenge.md` exists, suggest `/track-record challenge` for a win without a Result.
+5. When `references/challenge.md` exists, suggest `/track-record challenge <title>` for a win without a Result, with that win's title.
