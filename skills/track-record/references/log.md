@@ -16,7 +16,7 @@ Turn the user's rough notes into entries.
    - Criteria: with `criteria.md`, propose the criterion names the entry fits.
 4. Ask at most two follow-up questions in all, in one message. Ask for what the drafts lack, in this order: the date, the result or the answer, the user's own part, who saw it. Ask only for fields the entry's type has. With `criteria.md`, show the proposed criteria in the same message for the user to confirm. The step is done when every question is answered or declined and, with `criteria.md`, the user has confirmed or changed the criteria. An entry still without a date gets today's and the title ends with "(date unsure)".
 5. For each entry, read its month file `~/track-record/wins/YYYY-MM.md`, or create it and its folder when missing.
-   - Skip an entry the record already has: an entry of the same date and Type in that file records the same event.
+   - Skip an entry the record already has: an entry in that file records the same event when it has the same date and Type and tells of the same thing that happened. Another thing that happened on that date is another event, even of the same Type.
    - For an entry from a vault line, only an entry of the same date, title and Source records the same event.
    - For an entry titled "(date unsure)", also compare it with the "(date unsure)" entries of every month file, whatever their date.
    - When unsure whether two entries record the same event, write the new one.

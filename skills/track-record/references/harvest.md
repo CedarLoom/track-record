@@ -17,4 +17,4 @@ Draft wins from the user's own merged pull requests. The user gives each result.
    - Type: win. Kind: the closest one, usually `delivery`.
    - Result: only the user's answer from step 4. Step 4 of `log` does not ask for a result again.
    - Source: the pull request link.
-   - Duplicate check of step 5 of `log`: an entry whose Source is another link records another event. Compare by date and Type only with entries whose Source is `notes`.
+   - Duplicate check of step 5 of `log`: an entry whose Source is another link records another event. Apply that step's rule only to entries whose Source is `notes`.
