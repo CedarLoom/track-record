@@ -13,7 +13,7 @@ Fill `~/track-record/criteria.md` with the company's review criteria, from the u
 3. Map the vault's subsections onto the template:
    - `### Levels`, `### Scale` and `### Review dates` go to the template's sections of the same name.
    - `### Sources` goes to Sources.
-   - A `### Criteria` line reads `- <name>: at <current>: <expectation>; at <target>: <expectation> (source: <title>, <section>)`. It becomes the heading `### <name>`, the bullets `- Current level: <expectation>` and `- Target level: <expectation>`, and the line `Source section: <title>, <section>`.
+   - A `### Criteria` line reads `- <name>: at <current>: <expectation>; at <target>: <expectation> (source: <title>, <section>)`. It becomes the heading `### <name>`, the name without commas, the bullets `- Current level: <expectation>` and `- Target level: <expectation>`, and the line `Source section: <title>, <section>`.
 
    Show the user the levels from `### Levels` and ask them to confirm both. When the user changes a level, the vault's expectations no longer fit it: keep the confirmed levels and the vault's Scale, Review dates and Sources, and go to step 4. Otherwise go to step 5.
 4. Ask in one message for the levels not yet confirmed, the current and the target one, and for these documents, each as a file path, a URL or pasted text:
@@ -28,7 +28,7 @@ Fill `~/track-record/criteria.md` with the company's review criteria, from the u
    - Criteria: each expectation the documents rate, under its name as the documents write it, without commas: entries list criterion names comma-separated. Note what the company expects at the current and at the target level, in one sentence each.
    - Source section: the document title as under Sources, then the section that defines the criterion.
    - Sources: each document's title with its file path or URL, or "pasted".
-   - A section no given document covers keeps what the vault or the existing `criteria.md` has, else stays empty.
+   - A section no given document covers keeps what step 3 kept from the vault, else what the existing `criteria.md` has, else stays empty.
 5. Write `unclear: ask your manager` for an expectation the source does not state clearly or does not give for that level. Name no criterion the source does not define.
 6. When `criteria.md` does not exist, show the draft. When it exists, compare the draft with it, Last checked aside, and show:
    - the criteria added, changed and removed, by name, with the new text of each added or changed one;
