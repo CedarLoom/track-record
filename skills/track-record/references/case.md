@@ -118,7 +118,8 @@ Build a raise or promotion case, or answers to the company's review form, from d
 1. Take the questions the form asks the employee, in the form's order and wording.
    - Questions the user pastes come first.
    - Otherwise, read the Sources entry of `criteria.md` that names a review form, once: a file path from disk, a URL by fetching that URL alone.
-   - When no entry or several entries name a review form, when the entry reads "pasted", or when the form cannot be read, ask the user to paste the questions.
+   - When no entry's title names a review form, or several do, list the Sources entries and ask which one is the form, or for the questions as pasted text.
+   - When the form's entry reads "pasted", or the form cannot be read, ask the user to paste the questions.
 
    With no question, say so and stop.
 2. Map each question to the criteria it asks about, by their names as `criteria.md` spells them. A question may map to several criteria, or to none, such as a self-rating or the goals for next year. Show the mapping, one line per question, and ask the user to confirm or correct it. Use the confirmed mapping.
@@ -139,14 +140,14 @@ Build a raise or promotion case, or answers to the company's review form, from d
 
    Criteria: criterion names, or none
 
+   Gap: no win for criterion name.
+   Gap: the question asks about no criterion.
+
    ### Criterion name
 
    - YYYY-MM-DD Title: the Result. My part: the My part.
-
-   Gap: no win for criterion name.
-   Gap: no criterion in criteria.md.
    ```
 
 6. Save after the user's yes to `~/track-record/case/<period>-form.md`, and create the folder when missing. When the file exists, show it and replace it only after the user confirms. Leave the entries in `wins/` as they are.
 
-   Tell the user to copy each answer into the form, and that each gap is a question with no win to cite.
+   Tell the user to copy each answer into the form, and that each gap is a question or criterion with no win to cite.
