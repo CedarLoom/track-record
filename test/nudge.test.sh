@@ -1,5 +1,6 @@
 #!/bin/sh
-# Tests hooks/nudge.sh against fixture homes: the missing wins folder and both sides of the 7-day boundary.
+# Tests hooks/nudge.sh against fixture homes: the missing wins folder, both sides of the 7-day boundary,
+# a linked wins folder and an empty one.
 set -eu
 export TZ=UTC
 nudge="$(cd "$(dirname "$0")/.." && pwd)/hooks/nudge.sh"
@@ -38,6 +39,11 @@ check "$tmp/fresh" "" "a file changed 5 minutes inside 7 days prints nothing"
 mkdir -p "$tmp/stale/track-record/wins"
 touch -t "$(stamp $((week + 5)))" "$tmp/stale/track-record/wins/2026-11.md"
 check "$tmp/stale" "$reminder" "a file changed 5 minutes past 7 days prints the reminder"
+
+mkdir -p "$tmp/linked/track-record" "$tmp/synced"
+touch -t "$(stamp 5)" "$tmp/synced/2026-12.md"
+ln -s "$tmp/synced" "$tmp/linked/track-record/wins"
+check "$tmp/linked" "" "a wins folder linked to a folder with a fresh file prints nothing"
 
 mkdir -p "$tmp/empty/track-record/wins"
 check "$tmp/empty" "$reminder" "an empty wins folder prints the reminder"
