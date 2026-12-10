@@ -38,7 +38,7 @@ Claude app: download [track-record.zip](https://github.com/CedarLoom/track-recor
 
 Run `/track-record <mode>`:
 
-- `log`: turn rough notes into entries, with candidate wins from a second-brain vault of the last 7 days, or since a date you give, as in `/track-record log since 2026-10-01`. A vault win you edited after logging it comes back as an update of its entry. Use it after something went well, or once a week.
+- `log`: turn rough notes into entries, with candidate wins from a second-brain vault of the last 7 days, or since a date you give, as in `/track-record log since 2026-10-01`. A vault win whose kind, effect, seen or criterion you changed after logging it comes back as an update of its entry. Use it after something went well, or once a week.
 - `digest`: write a monthly update for your manager from the month's wins. Use it at month end.
 - `harvest`: draft wins from your merged pull requests. Use it to catch up on work you did not log. Claude Code only.
 - `challenge`: test wins the way a manager would, for one entry, a month or `case`. Use it before a review or before you share a case.
