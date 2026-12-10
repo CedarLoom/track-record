@@ -7,11 +7,23 @@
 # - otherwise, no file in wins/ changed in 7 days: a weekly reminder.
 home="${TRACK_RECORD_HOME:-$HOME/track-record}"
 wins="$home/wins"
-# The data folder as the reminders name it, with \ and " escaped for JSON, as a Windows path needs.
-shown=$(printf '%s\n' "${TRACK_RECORD_HOME:-~/track-record}" | sed 's/[\\"]/\\&/g')
-# The silence file as a command argument: a set folder is quoted, as a path with spaces needs.
-silence="$shown/no-review-nudge"
-[ -z "${TRACK_RECORD_HOME:-}" ] || silence="'$silence'"
+# Prints the data folder as the reminders name it, or with 1 as $1 the silence file as a command argument,
+# encoded for JSON. A set folder's silence file is quoted for the shell, as a space or apostrophe needs. awk
+# reads the variable itself, so a backslash and a trailing newline stay.
+encode() {
+  awk -v silence="$1" -v q="'" 'BEGIN {
+    s = ENVIRON["TRACK_RECORD_HOME"]
+    if (s == "") { print "~/track-record" (silence ? "/no-review-nudge" : ""); exit }
+    for (i = 1; i < 32; i++) esc[sprintf("%c", i)] = sprintf("\\u%04x", i)
+    esc["\\"] = "\\\\"; esc["\""] = "\\\""
+    # The JSON form of the shell escape: close the quote, a backslashed apostrophe, reopen the quote.
+    if (silence) { esc[q] = q "\\\\" q q; s = s "/no-review-nudge" }
+    for (i = 1; i <= length(s); i++) { c = substr(s, i, 1); o = o (c in esc ? esc[c] : c) }
+    print (silence ? q o q : o)
+  }'
+}
+shown=$(encode 0)
+silence=$(encode 1)
 
 # Prints the review date 0 to 14 days ahead when fewer than 3 wins are dated on or after the last review.
 thin_review() {

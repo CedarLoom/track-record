@@ -88,7 +88,7 @@ Your record is plain Markdown in `~/track-record/` in your home folder, outside 
 
 The plugin keeps no other copy, so this folder is your only record. Deleting it deletes your record. In the Claude app, no folder persists: each entry comes back in a code block for you to paste into your own file.
 
-To keep the record in another folder, such as one that your backup or sync tool covers, move it there and set the environment variable `TRACK_RECORD_HOME` to that folder's full path. The skill and the reminder check then use it in place of `~/track-record/`. On macOS or Linux, run the first line once and add the second to your shell profile:
+To keep the record in another folder, such as one that your backup or sync tool covers, move it there and set the environment variable `TRACK_RECORD_HOME` to that folder's full path. The skill and the reminder check then use it in place of `~/track-record/`. On macOS or Linux, run both lines once, add the second to your shell profile, and restart any running agent:
 
 ```
 mv ~/track-record ~/Sync/track-record
