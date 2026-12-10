@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.2.0](https://github.com/CedarLoom/track-record/compare/v0.1.0...v0.2.0) (2026-12-10)
+
+
+### Features
+
+* brag mode collects a period's entries into a brag document ([#60](https://github.com/CedarLoom/track-record/issues/60)) ([284e936](https://github.com/CedarLoom/track-record/commit/284e9366e7d336e18316a921fe8e1a073baacf37))
+* install as a plain Agent Skill on any host ([#72](https://github.com/CedarLoom/track-record/issues/72)) ([d594a9c](https://github.com/CedarLoom/track-record/commit/d594a9c1faacb3979a70a337932a18575850e18a))
+* log offers older vault wins and updates edited ones ([#68](https://github.com/CedarLoom/track-record/issues/68)) ([741acef](https://github.com/CedarLoom/track-record/commit/741acef65d0b5ac286d6f47f5162147437d43095))
+* log runs a short weekly check-in when the user brings no notes ([#56](https://github.com/CedarLoom/track-record/issues/56)) ([54d8d9d](https://github.com/CedarLoom/track-record/commit/54d8d9dec3eaeccd57502e41110e4be165aa21cd))
+* read the data folder from TRACK_RECORD_HOME ([#67](https://github.com/CedarLoom/track-record/issues/67)) ([8753143](https://github.com/CedarLoom/track-record/commit/8753143a18228cede17190433b5f8070bebf5cfd))
+* the reminder hook runs in Antigravity ([#59](https://github.com/CedarLoom/track-record/issues/59)) ([60b1c72](https://github.com/CedarLoom/track-record/commit/60b1c7252aad2cd1d29175c7fccf16dbc1a18e5c))
+* the reminder hook runs in Codex ([#58](https://github.com/CedarLoom/track-record/issues/58)) ([2ada988](https://github.com/CedarLoom/track-record/commit/2ada98863fdc7e644fcd65139fa823e80ac19669))
+
+
+### Bug Fixes
+
+* log keeps a second win of the same date ([#50](https://github.com/CedarLoom/track-record/issues/50)) ([16d4f42](https://github.com/CedarLoom/track-record/commit/16d4f42f6e15ce220f32a1f360b9dfbbec2fda6f))
+* reminder hook exits quietly in PowerShell without Git Bash ([#57](https://github.com/CedarLoom/track-record/issues/57)) ([740eac2](https://github.com/CedarLoom/track-record/commit/740eac28d24427bc99ff5fd8b11390bb3df5f2dd))
+
 ## 0.1.0 (2026-12-09)
 
 
