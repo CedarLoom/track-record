@@ -16,6 +16,7 @@ Run `/track-record <mode>` by reading `references/<mode>.md` and following it. P
 - `criteria`: fill `criteria.md` with the company's review criteria, from a second-brain vault or the user's documents.
 - `case`: build a raise or promotion case for the manager, with a private prep file, or answers to the company's review form.
 - `next`: rate the evidence for each criterion of the target level as strong, thin or missing, and suggest the next steps.
+- `brag`: collect every entry of a month, a quarter or a date range, else the last 6 months, into a brag document grouped by Kind.
 
 Without a mode, run `log` when the user gives notes to record or nothing at all. Otherwise, and for a mode with no file under `references/`, list the modes above and ask which one to run.
 
@@ -26,6 +27,7 @@ The user's data lives in `~/track-record/`:
 - `wins/YYYY-MM.md`: the entries of one month, newest last.
 - `digests/YYYY-MM.md`: the monthly update of one month.
 - `case/YYYY-MM.md`: the raise or promotion case for the review of that month, for the manager. `case/YYYY-MM-prep.md` is the user's private prep for it. `case/YYYY-MM-form.md` holds the user's answers to the company's review form for that review.
+- `brag/<period>.md`: the brag document of one period, named `YYYY-MM`, `YYYY-Qn` or `YYYY-MM-DD..YYYY-MM-DD`.
 - `criteria.md`: the company's review criteria, in the format of `assets/criteria-template.md`.
 - `no-review-nudge`: an empty file that silences the review reminder of Claude Code, Codex and Antigravity for good. Create it when the user asks to stop that reminder.
 
