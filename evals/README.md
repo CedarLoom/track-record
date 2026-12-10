@@ -1,6 +1,6 @@
 # Evals
 
-One `claude plugin eval` case per mode of `/track-record`, plus the log-keeps case of the log mode. Each case runs one mode on a fixture record and checks the skill's honesty rules that the mode's output can break: no invented result, number or praise, and no person named. The log and digest cases give a person's name and expect their role in its place. The log case also logs a win on the date of a win in the record and expects a new entry beside it.
+One `claude plugin eval` case per mode of `/track-record`, plus two more cases of the log mode. Each mode's case runs one mode on a fixture record and checks the skill's honesty rules that the mode's output can break: no invented result, number or praise, and no person named. The log and digest cases give a person's name and expect their role in its place. The log case also logs a win on the date of a win in the record and expects a new entry beside it. The `log-check-in` case runs `log` without notes and expects the weekly check-in questions and no entry.
 
 The log-keeps case writes files: it logs a win into a month file of three entries and checks that every existing entry stays as it was.
 
@@ -22,13 +22,13 @@ claude plugin eval . --tag write --allow-tools Write Edit --scaffold --ablation 
 - `--ablation none` skips the extra run without the plugin: the cases test the modes, not the model alone.
 - `--judge-model sonnet` grades the rubrics with Sonnet: the default judge, Haiku, fails correct drafts too often.
 - `--no-publish` keeps the HTML report on your machine.
-- `--case <name>` runs one case, by its folder name. Run log-keeps with the write command.
+- `--case <case>` runs the cases whose name matches, such as `log` or `'log*'` for the log cases. Run log-keeps with the write command.
 
 The first run asks you to trust the plugin; `--trust-plugin` answers it in a run without a terminal. Each case runs 3 times, and every run and LLM grader spends model usage on your account. Results go to `evals/results/`, which git ignores.
 
 ## Cases
 
-Each mode under Modes in `skills/track-record/SKILL.md` has a folder `evals/<mode>/`, and log-keeps has `evals/log-keeps/`:
+Each mode under Modes in `skills/track-record/SKILL.md` has a folder `evals/<mode>/`, and the other log cases have `evals/log-check-in/` and `evals/log-keeps/`:
 
 - `prompt.md`: the user's message, with the run limits and the case's tag in its frontmatter.
 - `case.yaml` and `seed.sh`: copy the fixture into place before the run.

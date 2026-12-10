@@ -2,6 +2,15 @@
 
 Turn the user's rough notes into entries.
 
+Without notes, ask this weekly check-in in one message, then take the answers as the notes:
+
+- What did you ship or finish this week?
+- Whom did you help, and how?
+- What praise did you get, and from whom?
+- What did you ask for, and what was the answer?
+
+An empty or "nothing" answer gives no entry. When no answer gives one and step 2 adds no line, say that no entry was written and stop.
+
 1. Read `assets/win-template.md`: it defines the entry format and every field. Read `~/track-record/criteria.md` when it exists.
 2. Offer the wins of a second-brain vault. Skip this step without a word where no folder persists, or when the config, its `vault` key or the vault folder is missing.
    - The config is `$SECOND_BRAIN_HOME/config.json`, or `~/.config/second-brain/config.json` when `SECOND_BRAIN_HOME` is unset. Its `vault` key names the vault folder.
