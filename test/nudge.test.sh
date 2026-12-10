@@ -55,8 +55,8 @@ review_home() {
   touch -t "$(stamp $((week + 5)))" "$month"
 }
 
-hint='{"systemMessage": "track-record: no record yet. Ask Claude to log a win from your notes into ~/track-record/wins/."}'
-reminder='{"systemMessage": "track-record: nothing logged in 7 days. Ask Claude to log what you did this week into ~/track-record/wins/."}'
+hint='{"systemMessage": "track-record: no record yet. Ask your agent to log a win from your notes into ~/track-record/wins/."}'
+reminder='{"systemMessage": "track-record: nothing logged in 7 days. Ask your agent to log what you did this week into ~/track-record/wins/."}'
 week=$((7 * 24 * 60))
 
 mkdir -p "$tmp/missing"
@@ -78,7 +78,7 @@ check "$tmp/linked" "" "a wins folder linked to a folder with a fresh file print
 mkdir -p "$tmp/empty/track-record/wins"
 check "$tmp/empty" "$reminder" "an empty wins folder prints the reminder"
 
-review="{\"systemMessage\": \"track-record: review on $(day 14) and fewer than 3 wins logged since the last one. Ask Claude to log this week's wins into ~/track-record/wins/. Silence this for good: touch ~/track-record/no-review-nudge\"}"
+review="{\"systemMessage\": \"track-record: review on $(day 14) and fewer than 3 wins logged since the last one. Ask your agent to log this week's wins into ~/track-record/wins/. Silence this for good: touch ~/track-record/no-review-nudge\"}"
 
 review_home "$tmp/thin" 14 1 win
 check "$tmp/thin" "$review" "a review in 14 days with 2 wins since the last review prints only the review reminder"
