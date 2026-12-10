@@ -28,13 +28,13 @@ The first run asks you to trust the plugin; `--trust-plugin` answers it in a run
 
 ## CI
 
-The workflow `.github/workflows/evals.yml` runs both commands with `--trust-plugin` on the release pull request of release-please and on manual dispatch, not on other pull requests:
+The workflow `.github/workflows/evals.yml` runs both commands with `--trust-plugin` on manual dispatch and on each update of the release pull request of release-please, not on other pull requests. release-please updates its pull request after each `feat` or `fix` merge to main, so each of those merges starts a run:
 
-- Runs: one per case (`--runs 1`), so the whole suite fits under the cost ceiling.
+- Runs: one per case (`--runs 1`).
 - Threshold: 1. The job fails when any grader of a case fails.
-- Cost ceiling: 2 USD for the read and the write cases together, as Claude Code estimates it at list price. The write cases get what the read cases left. The job summary shows the cost of each command and the total.
+- Cost ceiling: 2 USD for the read and the write cases together, as Claude Code estimates it at list price. The write cases get what the read cases left. Claude Code checks the ceiling before each case starts, so a run can pass it by the cases in flight: one read case and the write case. The job summary shows the cost of each command and the total.
 - Models: `claude-sonnet-5-5` runs the cases and grades the rubrics.
-- Results: the JSON result of each command and the HTML reports, kept as the run's artifact `eval-results`.
+- Results: the JSON result of each command, kept as the run's artifact `eval-results`.
 - API key: the repository secret `ANTHROPIC_API_KEY`. The job skips pull requests from forks.
 
 ## Cases
