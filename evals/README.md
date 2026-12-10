@@ -26,6 +26,17 @@ claude plugin eval . --tag write --allow-tools Write Edit --scaffold --ablation 
 
 The first run asks you to trust the plugin; `--trust-plugin` answers it in a run without a terminal. Each case runs 3 times, and every run and LLM grader spends model usage on your account. Results go to `evals/results/`, which git ignores.
 
+## CI
+
+The workflow `.github/workflows/evals.yml` runs both commands with `--trust-plugin` on the release pull request of release-please and on manual dispatch, not on other pull requests:
+
+- Runs: one per case (`--runs 1`), so the whole suite fits under the cost ceiling.
+- Threshold: 1. The job fails when any grader of a case fails.
+- Cost ceiling: 2 USD for the read and the write cases together, as Claude Code estimates it at list price. The write cases get what the read cases left. The job summary shows the cost of each command and the total.
+- Models: `claude-sonnet-5-5` runs the cases and grades the rubrics.
+- Results: the JSON result of each command and the HTML reports, kept as the run's artifact `eval-results`.
+- API key: the repository secret `ANTHROPIC_API_KEY`. The job skips pull requests from forks.
+
 ## Cases
 
 Each mode under Modes in `skills/track-record/SKILL.md` has a folder `evals/<mode>/`, and the other log cases have `evals/log-check-in/` and `evals/log-keeps/`:

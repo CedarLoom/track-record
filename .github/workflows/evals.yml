@@ -1,0 +1,79 @@
+name: Evals
+
+# The eval suite of evals/README.md, on the release pull request and on manual dispatch. Each run spends model usage on
+# the repository secret ANTHROPIC_API_KEY, capped at MAX_COST_USD for the read and the write cases together. One run per
+# case keeps the whole suite under that cap; every grader of a case must pass.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  evals:
+    # The release pull request of release-please, from this repository: forks get no secrets.
+    if: >-
+      github.repository == 'CedarLoom/track-record' && (github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'release-please--branches--main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      MAX_COST_USD: '2'
+      THRESHOLD: '1'
+      MODEL: claude-sonnet-5-5
+      JUDGE_MODEL: claude-sonnet-5-5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The version is bumped by hand: Dependabot does not read `run:` lines. No lockfile: the package pins each of its
+      # dependencies to its own version, and npm never replaces a published version.
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.337 # zizmor: ignore[adhoc-packages]
+      # The write cases run on their own, since --allow-tools grants the tools to every case of a run. They get the
+      # budget the read cases left; both commands run, and the step exits with the first failure.
+      - name: Run the evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          common=(--scaffold --ablation none --trust-plugin --no-publish --runs 1 --threshold "$THRESHOLD" --model "$MODEL" --judge-model "$JUDGE_MODEL")
+          status=0
+          claude plugin eval . --tag read "${common[@]}" --max-cost-usd "$MAX_COST_USD" --json read.json || status=$?
+          remaining=$(jq -r --argjson max "$MAX_COST_USD" '$max - .costUsd' read.json)
+          if jq -en --argjson left "$remaining" '$left > 0' > /dev/null; then
+            claude plugin eval . --tag write --allow-tools Write Edit "${common[@]}" --max-cost-usd "$remaining" --json write.json || { s=$?; [ "$status" -ne 0 ] || status=$s; }
+          else
+            echo "::error::The read cases spent the cost ceiling of $MAX_COST_USD USD; the write cases did not run."
+            [ "$status" -ne 0 ] || status=2
+          fi
+          exit "$status"
+      - name: Job summary
+        if: ${{ always() }}
+        run: |
+          {
+            echo '| Cases | Score | Passed | Partial | Cost (USD) |'
+            echo '|---|---|---|---|---|'
+            for f in read.json write.json; do
+              [ -f "$f" ] || continue
+              jq -r --arg tag "${f%.json}" '"| \($tag) | \(.aggregates.overallScore) | \(.aggregates.casesPassed)/\(.aggregates.casesTotal) | \(.partial) | \(.costUsd) |"' "$f"
+            done
+            echo
+            echo "Total cost: $(cat read.json write.json 2> /dev/null | jq -s 'map(.costUsd) | add // 0') USD of $MAX_COST_USD USD"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: eval-results
+          path: |
+            read.json
+            write.json
+            evals/results/
+          if-no-files-found: warn
