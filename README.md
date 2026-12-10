@@ -59,7 +59,7 @@ A first week:
 
 ## Reminders
 
-In Claude Code, and in Codex on macOS and Linux, the plugin checks your record when a new session starts and shows at most one line:
+In Claude Code, and in Codex and Antigravity on macOS and Linux, the plugin checks your record when a new session starts and shows at most one line:
 
 - When `~/track-record/wins/` does not exist yet, a hint to log your first win.
 - When a review date in `~/track-record/criteria.md` is 14 days away or less and fewer than 3 wins are dated on or after the last review date before today, or in all when none is listed, a reminder of that review that asks you to log this week's wins. Create the file `~/track-record/no-review-nudge` to silence it for good.
@@ -69,7 +69,7 @@ The check only reads your files and never logs a win itself: a win is written on
 
 Codex runs the check only after you trust it: open `/hooks` in Codex and trust the track-record hook. Codex asks again after a plugin update that changes the check.
 
-Antigravity and the Claude app show no reminder.
+The Claude app shows no reminder.
 
 On Windows, Claude Code runs the check in Git Bash, which comes with Git for Windows. Without Git Bash, Claude Code runs it in PowerShell, where the check skips itself: no reminder appears and no hook error.
 
