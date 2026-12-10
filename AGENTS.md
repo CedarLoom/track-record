@@ -6,7 +6,8 @@
 - `actionlint && zizmor .github`: the changed-files check, the lint and audit of the workflows and the Dependabot config. CI runs both in `.github/workflows/checks.yml`.
 - `sh test/nudge.test.sh`: the test of the reminder hook `hooks/nudge.sh`. CI runs it in `.github/workflows/checks.yml`.
 - `sh test/modes.test.sh`: the modes test, which checks that `README.md` and `SKILL.md` list every mode under `skills/track-record/references/`. CI runs it in `.github/workflows/checks.yml`.
-- Before every push, after your last edit: run the changed-files check that Commands names, the reminder hook test when `hooks/` or `test/` changed, and the modes test when `README.md`, `skills/` or `test/` changed. Never use `--no-verify`.
+- `sh test/header.test.sh`: the skill header test, which checks that the header of `SKILL.md` has the strict form every skill importer accepts. CI runs it in `.github/workflows/checks.yml`.
+- Before every push, after your last edit: run the changed-files check that Commands names, the reminder hook test when `hooks/` or `test/` changed, the modes test when `README.md`, `skills/` or `test/` changed, and the skill header test when `skills/` or `test/` changed. Never use `--no-verify`.
 - Don't poll CI: wait with `gh pr checks --watch --interval 30`.
 
 ## Repo rules

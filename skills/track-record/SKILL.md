@@ -1,6 +1,6 @@
 ---
 name: track-record
-description: Keeps a record of the user's wins at work as Markdown files in a local folder, ~/track-record/ unless TRACK_RECORD_HOME names another. Use for /track-record <mode>, when the user wants to log a win, praise or ask from rough notes, or when they want a monthly update from their wins.
+description: "Keeps a record of the user's wins at work as Markdown files in a local folder, ~/track-record/ unless TRACK_RECORD_HOME names another. Use for /track-record and its modes, when the user wants to log a win, praise or ask from rough notes, or when they want a monthly update from their wins."
 ---
 
 # track-record
