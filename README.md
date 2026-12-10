@@ -66,6 +66,8 @@ In Claude Code, and in Codex and Antigravity on macOS and Linux, the plugin chec
 - When a review date in `~/track-record/criteria.md` is 14 days away or less and fewer than 3 wins are dated on or after the last review date before today, or in all when none is listed, a reminder of that review that asks you to log this week's wins. Create the file `~/track-record/no-review-nudge` to silence it for good.
 - Otherwise, when no file in `~/track-record/wins/` changed in the last 7 days, a reminder to log what you did.
 
+When you set `TRACK_RECORD_HOME`, as [Your data](#your-data) shows, the check reads that folder in place of `~/track-record/`.
+
 The check only reads your files and never logs a win itself: a win is written only when you ask your agent to log it.
 
 Codex runs the check only after you trust it: open `/hooks` in Codex and trust the track-record hook. Codex asks again after a plugin update that changes the check.
@@ -86,7 +88,7 @@ Your record is plain Markdown in `~/track-record/` in your home folder, outside 
 
 The plugin keeps no other copy, so this folder is your only record. Deleting it deletes your record. In the Claude app, no folder persists: each entry comes back in a code block for you to paste into your own file.
 
-To keep the record in another folder, such as one that your backup or sync tool covers, move it there and set the environment variable `TRACK_RECORD_HOME` to that folder. The skill and the reminder check then use it in place of `~/track-record/`. On macOS or Linux, run the first line once and add the second to your shell profile:
+To keep the record in another folder, such as one that your backup or sync tool covers, move it there and set the environment variable `TRACK_RECORD_HOME` to that folder's full path. The skill and the reminder check then use it in place of `~/track-record/`. On macOS or Linux, run the first line once and add the second to your shell profile:
 
 ```
 mv ~/track-record ~/Sync/track-record

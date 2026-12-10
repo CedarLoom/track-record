@@ -8,7 +8,10 @@
 home="${TRACK_RECORD_HOME:-$HOME/track-record}"
 wins="$home/wins"
 # The data folder as the reminders name it, with \ and " escaped for JSON, as a Windows path needs.
-shown=$(printf '%s' "${TRACK_RECORD_HOME:-~/track-record}" | sed 's/[\\"]/\\&/g')
+shown=$(printf '%s\n' "${TRACK_RECORD_HOME:-~/track-record}" | sed 's/[\\"]/\\&/g')
+# The silence file as a command argument: a set folder is quoted, as a path with spaces needs.
+silence="$shown/no-review-nudge"
+[ -z "${TRACK_RECORD_HOME:-}" ] || silence="'$silence'"
 
 # Prints the review date 0 to 14 days ahead when fewer than 3 wins are dated on or after the last review.
 thin_review() {
@@ -45,7 +48,7 @@ if [ ! -d "$wins" ]; then
   printf '{"systemMessage": "track-record: no record yet. Ask your agent to log a win from your notes into %s/wins/."}\n' "$shown"
 elif review=$(thin_review) && [ -n "$review" ]; then
   printf '{"systemMessage": "track-record: review on %s and fewer than 3 wins logged since the last one. %s"}\n' "$review" \
-    "Ask your agent to log this week's wins into $shown/wins/. Silence this for good: touch $shown/no-review-nudge"
+    "Ask your agent to log this week's wins into $shown/wins/. Silence this for good: touch $silence"
 elif [ -z "$(find -L "$wins" -type f -mtime -7 | head -n 1)" ]; then
   printf '{"systemMessage": "track-record: nothing logged in 7 days. Ask your agent to log what you did this week into %s/wins/."}\n' "$shown"
 fi

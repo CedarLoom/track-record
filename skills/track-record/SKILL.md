@@ -22,7 +22,7 @@ Without a mode, run `log` when the user gives notes to record or nothing at all.
 
 ## Data folder
 
-The user's data lives in the data folder, written `<data>/` in this skill and its references. The data folder is the folder in `TRACK_RECORD_HOME`, or `~/track-record/` when that environment variable is unset or empty. Read the variable before the first path. Write the folder's own path in each command and file path, never `<data>` or the variable.
+The user's data lives in the data folder, written `<data>/` in this skill and its references. The data folder is the folder in `TRACK_RECORD_HOME`, or `~/track-record/` when that environment variable is unset or empty. Read the variable with a shell tool, such as `printenv TRACK_RECORD_HOME`, before the first path. Without a shell tool, the data folder is `~/track-record/`. Write the folder's own path in each command and file path, never `<data>` or the variable.
 
 - `wins/YYYY-MM.md`: the entries of one month, newest last.
 - `digests/YYYY-MM.md`: the monthly update of one month.
