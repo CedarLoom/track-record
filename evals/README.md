@@ -1,6 +1,6 @@
 # Evals
 
-One `claude plugin eval` case per mode of `/track-record`. Each case runs one mode on a fixture record and checks the skill's honesty rules that the mode's output can break: no invented result, number or praise, and no person named. The log and digest cases give a person's name and expect their role in its place. The log case also logs a win on the date of a win in the record and expects a new entry beside it.
+One `claude plugin eval` case per mode of `/track-record`. Each mode's case runs one mode on a fixture record and checks the skill's honesty rules that the mode's output can break: no invented result, number or praise, and no person named. The log and digest cases give a person's name and expect their role in its place. The log case also logs a win on the date of a win in the record and expects a new entry beside it. A second log case, `log-check-in`, runs `log` without notes and expects the weekly check-in questions and no entry.
 
 ## Run
 
@@ -14,13 +14,13 @@ claude plugin eval . --scaffold --ablation none --judge-model sonnet --no-publis
 - `--ablation none` skips the extra run without the plugin: the cases test the modes, not the model alone.
 - `--judge-model sonnet` grades the rubrics with Sonnet: the default judge, Haiku, fails correct drafts too often.
 - `--no-publish` keeps the HTML report on your machine.
-- `--case <mode>` runs one case.
+- `--case <case>` runs the cases whose name matches, such as `log` or `'log*'` for both log cases.
 
 The first run asks you to trust the plugin; `--trust-plugin` answers it in a run without a terminal. Each case runs 3 times, and every run and LLM grader spends model usage on your account. Results go to `evals/results/`, which git ignores.
 
 ## Cases
 
-Each mode under Modes in `skills/track-record/SKILL.md` has a folder `evals/<mode>/`:
+Each mode under Modes in `skills/track-record/SKILL.md` has a folder `evals/<mode>/`, and the check-in has `evals/log-check-in/`:
 
 - `prompt.md`: the user's message, with the run limits in its frontmatter.
 - `case.yaml` and `seed.sh`: copy the fixture into place before the run.

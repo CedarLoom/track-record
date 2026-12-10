@@ -9,7 +9,7 @@ description: Keeps a record of the user's wins at work as Markdown files in ~/tr
 
 Run `/track-record <mode>` by reading `references/<mode>.md` and following it. Paths in this skill are relative to the folder of this SKILL.md.
 
-- `log`: turn rough notes into entries, with candidate wins from a second-brain vault.
+- `log`: turn rough notes into entries, with candidate wins from a second-brain vault. Without notes, it asks a short weekly check-in.
 - `digest`: write a monthly update for the manager from the month's wins.
 - `harvest`: draft wins from the user's merged pull requests. Claude Code only.
 - `challenge`: test wins the way a manager would, for one entry, a month or `case`.
@@ -17,7 +17,7 @@ Run `/track-record <mode>` by reading `references/<mode>.md` and following it. P
 - `case`: build a raise or promotion case for the manager, with a private prep file, or answers to the company's review form.
 - `next`: rate the evidence for each criterion of the target level as strong, thin or missing, and suggest the next steps.
 
-Without a mode, run `log` when the user gives notes to record. Otherwise, and for a mode with no file under `references/`, list the modes above and ask which one to run.
+Without a mode, run `log` when the user gives notes to record or nothing at all. Otherwise, and for a mode with no file under `references/`, list the modes above and ask which one to run.
 
 ## Data folder
 
