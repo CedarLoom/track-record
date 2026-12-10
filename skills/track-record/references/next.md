@@ -1,15 +1,15 @@
 # next
 
-Show where the evidence for the target level is strong, thin or missing, and suggest the next steps. Read only `~/track-record/criteria.md` and the month files in `~/track-record/wins/`; write no file.
+Show where the evidence for the target level is strong, thin or missing, and suggest the next steps. Read only `<data>/criteria.md` and the month files in `<data>/wins/`; write no file.
 
-1. Where no folder persists, tell the user this mode needs a local folder and stop. When `~/track-record/criteria.md` does not exist, or its `Target:` line of Levels or its Criteria section is empty, say so and stop. Offer `/track-record criteria` to set it up, unless the user declined it in this conversation.
+1. Where no folder persists, tell the user this mode needs a local folder and stop. When `<data>/criteria.md` does not exist, or its `Target:` line of Levels or its Criteria section is empty, say so and stop. Offer `/track-record criteria` to set it up, unless the user declined it in this conversation.
 2. Read `criteria.md` in the format of `assets/criteria-template.md`:
    - the target level, from the `Target:` line of Levels;
    - each criterion's name and its `Target level:` expectation; a criterion without one reads `unclear: ask your manager`;
    - the start date: the latest date under Review dates on or before today, and the next one after today, when listed.
 
    With no review date on or before today, tell the user so and count every entry.
-3. Read the month files from the start date's month to the current month, and take each entry dated on or after the start date. Without a start date, read every month file in `~/track-record/wins/` and take every entry. A win counts for a criterion when its Type is `win` and its Criteria line names the criterion as `criteria.md` spells it. Tell the user how many taken wins have no Criteria line, and which criterion names they give that `criteria.md` does not list: such a win may fill a gap under another name.
+3. Read the month files from the start date's month to the current month, and take each entry dated on or after the start date. Without a start date, read every month file in `<data>/wins/` and take every entry. A win counts for a criterion when its Type is `win` and its Criteria line names the criterion as `criteria.md` spells it. Tell the user how many taken wins have no Criteria line, and which criterion names they give that `criteria.md` does not list: such a win may fill a gap under another name.
 4. Rate each criterion by the wins that count for it:
    - strong: two or more wins, at least one of them with a Result;
    - thin: one win, or wins without a Result;

@@ -76,7 +76,7 @@ On Windows, Claude Code runs the check in Git Bash, which comes with Git for Win
 
 ## Your data
 
-Your record is plain Markdown in `~/track-record/` in your home folder, outside any repository:
+Your record is plain Markdown in `~/track-record/` in your home folder, outside any repository, unless you move it as below:
 
 - `wins/YYYY-MM.md`: the entries of one month.
 - `digests/YYYY-MM.md`: the update of one month.
@@ -86,14 +86,14 @@ Your record is plain Markdown in `~/track-record/` in your home folder, outside 
 
 The plugin keeps no other copy, so this folder is your only record. Deleting it deletes your record. In the Claude app, no folder persists: each entry comes back in a code block for you to paste into your own file.
 
-To back up or sync the record, keep it in a folder that your backup or sync tool covers and link it back. On macOS or Linux:
+To keep the record in another folder, such as one that your backup or sync tool covers, move it there and set the environment variable `TRACK_RECORD_HOME` to that folder. The skill and the reminder check then use it in place of `~/track-record/`. On macOS or Linux, run the first line once and add the second to your shell profile:
 
 ```
 mv ~/track-record ~/Sync/track-record
-ln -s ~/Sync/track-record ~/track-record
+export TRACK_RECORD_HOME="$HOME/Sync/track-record"
 ```
 
-Replace `~/Sync` with that folder. The plugin and the reminder check follow the link.
+Replace `~/Sync` with that folder. An agent started outside your shell, such as a desktop app, may not see the variable. For it, link the folder back instead: `ln -s ~/Sync/track-record ~/track-record`. The plugin and the reminder check follow the link.
 
 ## Disclaimer
 

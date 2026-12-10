@@ -2,11 +2,11 @@
 
 Test wins the way the user's manager would before a review. The mode reads entries and writes nothing until the user says yes to a rewrite.
 
-1. Read `assets/win-template.md` and `~/track-record/criteria.md` when it exists. Without `criteria.md`, ask the user once for their role and level, unless they already gave them.
-2. Take the scope from the argument, and find each win in the month files of `~/track-record/wins/`:
+1. Read `assets/win-template.md` and `<data>/criteria.md` when it exists. Without `criteria.md`, ask the user once for their role and level, unless they already gave them.
+2. Take the scope from the argument, and find each win in the month files of `<data>/wins/`:
    - An entry, named by its date or title: the win that matches. When several wins match, list them and ask which one.
-   - A month `YYYY-MM`, or no argument for the current month: every win in `~/track-record/wins/YYYY-MM.md`.
-   - `case`: every win that the draft case cites, by date and title. The draft case is the latest manager page `~/track-record/case/<period>.md`, or the one the user names; a `-prep.md` or `-form.md` file is never the draft case. Challenge the entries in the month files, not the case's text. When a cited date and title match several wins, list them and ask which one the case means. List each cited win that no month file holds as not found.
+   - A month `YYYY-MM`, or no argument for the current month: every win in `<data>/wins/YYYY-MM.md`.
+   - `case`: every win that the draft case cites, by date and title. The draft case is the latest manager page `<data>/case/<period>.md`, or the one the user names; a `-prep.md` or `-form.md` file is never the draft case. Challenge the entries in the month files, not the case's text. When a cited date and title match several wins, list them and ask which one the case means. List each cited win that no month file holds as not found.
 
    Where no folder persists, challenge the entries the user pastes. For `case`, ask the user to paste the draft case too, and find its cited wins among the pasted entries. Challenge only entries of Type win. With no win in scope, or no draft case for `case`, say so and stop.
 3. Give each win one verdict:

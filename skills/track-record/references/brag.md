@@ -11,7 +11,7 @@ Collect every entry of a period into one brag document, grouped by Kind, for the
    - a date range, `YYYY-MM-DD..YYYY-MM-DD`, both days included.
 
    Without one, take the last 6 months: from the first day of the month five months before the current one to the last day of the current month, as a date range. When the argument matches none of these forms, names a month, quarter or day that does not exist, or gives a range that ends before it starts, say so and ask for the period.
-2. Read `assets/win-template.md` and `~/track-record/criteria.md` when it exists. Read the month files in `~/track-record/wins/` that the period covers, and take every entry of every Type dated in the period. Where no folder persists, ask the user to paste those month files. With no entry taken, say so, suggest `/track-record log` and stop.
+2. Read `assets/win-template.md` and `<data>/criteria.md` when it exists. Read the month files in `<data>/wins/` that the period covers, and take every entry of every Type dated in the period. Where no folder persists, ask the user to paste those month files. With no entry taken, say so, suggest `/track-record log` and stop.
 3. Draft one section per Kind that has an entry, in the order of the Kind list of `assets/win-template.md`. Head each section with its Kind, capitalized, as in `## Delivery`. An entry with another Kind goes to a last section, Other. Each section lists its entries oldest first, one line each:
    - win: `YYYY-MM-DD Title: the Result. My part: the My part.`
    - praise: `YYYY-MM-DD Title: the Said line.`
@@ -34,4 +34,4 @@ Collect every entry of a period into one brag document, grouped by Kind, for the
    - YYYY-MM-DD Title: the Said line.
    ```
 
-5. Save after the user's yes to `~/track-record/brag/<period>.md`, and create the folder when missing. When the file exists, show it and replace it only after the user confirms. Where no folder persists, return the document in a code block named `brag/<period>.md` instead. Leave the entries in `wins/` as they are.
+5. Save after the user's yes to `<data>/brag/<period>.md`, and create the folder when missing. When the file exists, show it and replace it only after the user confirms. Where no folder persists, return the document in a code block named `brag/<period>.md` instead. Leave the entries in `wins/` as they are.

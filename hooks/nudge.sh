@@ -1,11 +1,14 @@
 #!/bin/sh
-# SessionStart hook: prints at most one reminder line as a systemMessage. It only reads.
-# - ~/track-record/wins/ missing: a first-run hint.
-# - a review date in ~/track-record/criteria.md 0 to 14 days ahead and fewer than 3 wins dated on or
-#   after the last review date before today: a review reminder, unless ~/track-record/no-review-nudge exists.
-# - otherwise, no file in ~/track-record/wins/ changed in 7 days: a weekly reminder.
-home="$HOME/track-record"
+# SessionStart hook: prints at most one reminder line as a systemMessage. It only reads. The data folder is
+# $TRACK_RECORD_HOME, else ~/track-record.
+# - wins/ missing: a first-run hint.
+# - a review date in criteria.md 0 to 14 days ahead and fewer than 3 wins dated on or after the last review
+#   date before today: a review reminder, unless no-review-nudge exists.
+# - otherwise, no file in wins/ changed in 7 days: a weekly reminder.
+home="${TRACK_RECORD_HOME:-$HOME/track-record}"
 wins="$home/wins"
+# The data folder as the reminders name it, with \ and " escaped for JSON, as a Windows path needs.
+shown=$(printf '%s' "${TRACK_RECORD_HOME:-~/track-record}" | sed 's/[\\"]/\\&/g')
 
 # Prints the review date 0 to 14 days ahead when fewer than 3 wins are dated on or after the last review.
 thin_review() {
@@ -39,10 +42,10 @@ thin_review() {
 }
 
 if [ ! -d "$wins" ]; then
-  printf '%s\n' '{"systemMessage": "track-record: no record yet. Ask your agent to log a win from your notes into ~/track-record/wins/."}'
+  printf '{"systemMessage": "track-record: no record yet. Ask your agent to log a win from your notes into %s/wins/."}\n' "$shown"
 elif review=$(thin_review) && [ -n "$review" ]; then
   printf '{"systemMessage": "track-record: review on %s and fewer than 3 wins logged since the last one. %s"}\n' "$review" \
-    "Ask your agent to log this week's wins into ~/track-record/wins/. Silence this for good: touch ~/track-record/no-review-nudge"
+    "Ask your agent to log this week's wins into $shown/wins/. Silence this for good: touch $shown/no-review-nudge"
 elif [ -z "$(find -L "$wins" -type f -mtime -7 | head -n 1)" ]; then
-  printf '%s\n' '{"systemMessage": "track-record: nothing logged in 7 days. Ask your agent to log what you did this week into ~/track-record/wins/."}'
+  printf '{"systemMessage": "track-record: nothing logged in 7 days. Ask your agent to log what you did this week into %s/wins/."}\n' "$shown"
 fi
