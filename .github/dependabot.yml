@@ -1,8 +1,8 @@
 # Version updates for the `uses:` pins (SHA plus version comment), the reusable workflow included.
-# Not covered, bumped by hand: the actionlint image digest and the zizmor version in checks.yml, and the image pins in
-# .devcontainer/Dockerfile. Its actionlint and zizmor versions match checks.yml, which pins the amd64 manifest of the
-# actionlint index the Dockerfile pins; its Debian base has no counterpart. Each version update
-# waits until the release is 3 days old (cooldown); security updates are not delayed.
+# Not covered, bumped by hand: the actionlint image digest and the zizmor version in checks.yml, the Claude Code version
+# in evals.yml, and the image pins in .devcontainer/Dockerfile. Its actionlint and zizmor versions match checks.yml,
+# which pins the amd64 manifest of the actionlint index the Dockerfile pins; its Debian base has no counterpart. Each
+# version update waits until the release is 3 days old (cooldown); security updates are not delayed.
 version: 2
 updates:
   - package-ecosystem: github-actions
