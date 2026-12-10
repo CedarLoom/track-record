@@ -2,7 +2,7 @@
 
 track-record keeps a record of your wins at work in a local folder of Markdown files, written by your coding agent from your rough notes. Each win names the review criteria of your company that it fits. A monthly update for your manager, a raise or promotion case or your answers to the company's review form then cite dated wins instead of what you remember at review time.
 
-It is one skill plugin for Claude Code, Codex, Antigravity and the Claude app.
+It is one skill: a plugin for Claude Code, Codex and Antigravity, an upload for the Claude app and a plain skill folder for other agents.
 
 ## Install
 
@@ -26,7 +26,15 @@ Antigravity:
 agy plugin install https://github.com/CedarLoom/track-record
 ```
 
-Other agents that read skills, with [skills](https://www.npmjs.com/package/skills):
+Copilot CLI, Goose, OpenCode, Hermes Agent and other agents without a plugin system read skills from `~/.agents/skills`. Copy the skill folder there:
+
+```
+git clone --depth 1 https://github.com/CedarLoom/track-record
+mkdir -p ~/.agents/skills
+cp -R track-record/skills/track-record ~/.agents/skills/
+```
+
+Or install it with [skills](https://www.npmjs.com/package/skills):
 
 ```
 npx skills add CedarLoom/track-record
@@ -72,7 +80,7 @@ The check only reads your files and never logs a win itself: a win is written on
 
 Codex runs the check only after you trust it: open `/hooks` in Codex and trust the track-record hook. Codex asks again after a plugin update that changes the check.
 
-The Claude app shows no reminder.
+The Claude app and agents without a plugin system show no reminder.
 
 On Windows, Claude Code runs the check in Git Bash, which comes with Git for Windows. Without Git Bash, Claude Code runs it in PowerShell, where the check skips itself: no reminder appears and no hook error.
 
