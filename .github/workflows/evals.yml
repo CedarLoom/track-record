@@ -2,7 +2,7 @@ name: Evals
 
 # The eval suite of evals/README.md, on each update of the release pull request and on manual dispatch. Each run spends
 # model usage on the repository secret ANTHROPIC_API_KEY. MAX_COST_USD is checked before each case starts, so a run can
-# pass it by the cases in flight: one read case and the write case. Every grader of a case must pass.
+# pass it by the one case in flight. Every grader of a case must pass.
 on:
   pull_request:
     branches: [main]
@@ -39,7 +39,7 @@ jobs:
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code@2.1.337 # zizmor: ignore[adhoc-packages]
       # The write cases run on their own, since --allow-tools grants the tools to every case of a run. They get the
-      # budget the read cases left; both commands run, and the step exits with the first failure.
+      # budget the read cases left and run when some is left; the step exits with the first failure.
       - name: Run the evals
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -63,12 +63,18 @@ jobs:
           {
             echo '| Cases | Score | Passed | Partial | Cost (USD) |'
             echo '|---|---|---|---|---|'
+            written=()
             for f in read.json write.json; do
-              [ -f "$f" ] || continue
-              jq -r --arg tag "${f%.json}" '"| \($tag) | \(.aggregates.overallScore) | \(.aggregates.casesPassed)/\(.aggregates.casesTotal) | \(.partialReason // .partial) | \(.costUsd) |"' "$f"
+              if jq -e '.costUsd | numbers' "$f" > /dev/null 2>&1; then
+                written+=("$f")
+                jq -r --arg tag "${f%.json}" '"| \($tag) | \(.aggregates.overallScore) | \(.aggregates.casesPassed)/\(.aggregates.casesTotal) | \(.partialReason // .partial) | \(.costUsd) |"' "$f"
+              else
+                echo "| ${f%.json} | no result | | | |"
+              fi
             done
             echo
-            echo "Total cost: $(cat read.json write.json 2> /dev/null | jq -s 'map(.costUsd) | add // 0') USD of $MAX_COST_USD USD"
+            # A command that is cancelled, times out or is skipped writes no result, so its spend is not in the total.
+            echo "Cost of the results written: $(jq -s 'map(.costUsd) | add // 0' "${written[@]}" /dev/null) USD of $MAX_COST_USD USD"
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() }}
