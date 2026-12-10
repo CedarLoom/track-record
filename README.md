@@ -38,13 +38,13 @@ Claude app: download [track-record.zip](https://github.com/CedarLoom/track-recor
 
 Run `/track-record <mode>`:
 
-- `log`: turn rough notes into entries, with candidate wins from a second-brain vault.
-- `digest`: write a monthly update for your manager from the month's wins.
-- `harvest`: draft wins from your merged pull requests. Claude Code only.
-- `challenge`: test wins the way a manager would, for one entry, a month or `case`.
-- `criteria`: fill `criteria.md` with your company's review criteria, from a second-brain vault or your documents.
-- `case`: build a raise or promotion case for your manager, with a private prep file, or answers to the company's review form.
-- `next`: rate the evidence for each criterion of your target level as strong, thin or missing, and suggest the next steps.
+- `log`: turn rough notes into entries, with candidate wins from a second-brain vault. Use it after something went well, or once a week.
+- `digest`: write a monthly update for your manager from the month's wins. Use it at month end.
+- `harvest`: draft wins from your merged pull requests. Use it to catch up on work you did not log. Claude Code only.
+- `challenge`: test wins the way a manager would, for one entry, a month or `case`. Use it before a review or before you share a case.
+- `criteria`: fill `criteria.md` with your company's review criteria, from a second-brain vault or your documents. Use it once at the start, and again when the criteria change.
+- `case`: build a raise or promotion case for your manager, with a private prep file, or answers to the company's review form. Use it before a review or a pay talk.
+- `next`: rate the evidence for each criterion of your target level as strong, thin or missing, and suggest the next steps. Use it to plan your work toward the next level.
 - `brag`: collect every entry of a month, a quarter such as `2026-Q3` or a date range, else the last 6 months, into a brag document for your self-review or your manager.
 
 Without a mode, `/track-record` runs `log` when you give it notes, and otherwise lists the modes and asks which one to run.

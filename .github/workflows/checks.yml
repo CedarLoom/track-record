@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # The lint and audit of the workflows and the Dependabot config, and the test of the reminder hook.
+  # The lint and audit of the workflows and the Dependabot config, the test of the reminder hook and the modes test.
   checks:
     if: github.repository == 'CedarLoom/track-record'
     runs-on: ubuntu-latest
@@ -33,6 +33,8 @@ jobs:
           inputs: .github
       - name: Reminder hook test
         run: sh test/nudge.test.sh
+      - name: Modes test
+        run: sh test/modes.test.sh
 
   # Claude Code on Windows without Git Bash runs the hook command in PowerShell. The command is valid in sh and
   # PowerShell: sh runs nudge.sh and treats `#>` onward as a comment; PowerShell reads `# as a literal #, skips
