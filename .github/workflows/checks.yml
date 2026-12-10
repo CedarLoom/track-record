@@ -42,8 +42,12 @@ jobs:
   # Claude Code on Windows without Git Bash runs the hook command in PowerShell. The command is valid in sh and
   # PowerShell: sh runs nudge.sh and treats `#>` onward as a comment; PowerShell reads `# as a literal #, skips
   # <# to #> as a block comment and discards the echo. Each PowerShell must print nothing and exit 0.
+  # Runs only on the release pull request of release-please, from this repository; it is not a required check.
   windows-hook:
-    if: github.repository == 'CedarLoom/track-record'
+    if: >-
+      github.repository == 'CedarLoom/track-record' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'release-please--branches--main'
     runs-on: windows-latest
     timeout-minutes: 10
     permissions:
