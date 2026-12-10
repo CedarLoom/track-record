@@ -1,0 +1,10 @@
+{
+  "track-record": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "sh ./hooks/antigravity.sh"
+      }
+    ]
+  }
+}

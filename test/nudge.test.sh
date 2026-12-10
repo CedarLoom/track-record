@@ -2,10 +2,12 @@
 # Tests hooks/nudge.sh against fixture homes: the missing wins folder, both sides of the 7-day boundary,
 # a linked wins folder, an empty one, and the review reminder: both sides of the 14-day and 3-win
 # thresholds, wins dated before and on the last review, Windows line endings, month files without a
-# final newline, and its silence file.
+# final newline, and its silence file. Antigravity's wrapper prints each reminder as an injected step and
+# passes silence through.
 set -eu
 export TZ=UTC
-nudge="$(cd "$(dirname "$0")/.." && pwd)/hooks/nudge.sh"
+hooks="$(cd "$(dirname "$0")/.." && pwd)/hooks"
+nudge="$hooks/nudge.sh"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 failed=0
@@ -26,9 +28,9 @@ day() {
   at $((0 - $1 * 24 * 60)) +%Y-%m-%d
 }
 
-# Runs the hook with HOME at $1 and compares its output with $2.
+# Runs the hook $4, else nudge.sh, with HOME at $1 and compares its output with $2.
 check() {
-  out="$(HOME="$1" sh "$nudge")"
+  out="$(HOME="$1" sh "${4:-$nudge}")"
   if [ "$out" = "$2" ]; then
     echo "ok: $3"
   else
@@ -109,5 +111,11 @@ check "$tmp/far" "$reminder" "a review in 15 days prints the weekly reminder"
 review_home "$tmp/silenced" 14 0 win
 touch "$tmp/silenced/track-record/no-review-nudge"
 check "$tmp/silenced" "$reminder" "the silence file turns the review reminder off"
+
+antigravity="$hooks/antigravity.sh"
+check "$tmp/missing" "{\"injectSteps\": [{\"systemMessage\": $hint}]}" \
+  "Antigravity: missing wins folder prints the first-run hint as a step" "$antigravity"
+check "$tmp/thin" "{\"injectSteps\": [{\"systemMessage\": $review}]}" "Antigravity: the review reminder prints as a step" "$antigravity"
+check "$tmp/fresh" "" "Antigravity: a fresh record prints nothing" "$antigravity"
 
 exit "$failed"
