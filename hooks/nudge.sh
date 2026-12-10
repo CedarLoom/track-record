@@ -39,10 +39,10 @@ thin_review() {
 }
 
 if [ ! -d "$wins" ]; then
-  printf '%s\n' '{"systemMessage": "track-record: no record yet. Ask Claude to log a win from your notes into ~/track-record/wins/."}'
+  printf '%s\n' '{"systemMessage": "track-record: no record yet. Ask your agent to log a win from your notes into ~/track-record/wins/."}'
 elif review=$(thin_review) && [ -n "$review" ]; then
   printf '{"systemMessage": "track-record: review on %s and fewer than 3 wins logged since the last one. %s"}\n' "$review" \
-    "Ask Claude to log this week's wins into ~/track-record/wins/. Silence this for good: touch ~/track-record/no-review-nudge"
+    "Ask your agent to log this week's wins into ~/track-record/wins/. Silence this for good: touch ~/track-record/no-review-nudge"
 elif [ -z "$(find -L "$wins" -type f -mtime -7 | head -n 1)" ]; then
-  printf '%s\n' '{"systemMessage": "track-record: nothing logged in 7 days. Ask Claude to log what you did this week into ~/track-record/wins/."}'
+  printf '%s\n' '{"systemMessage": "track-record: nothing logged in 7 days. Ask your agent to log what you did this week into ~/track-record/wins/."}'
 fi

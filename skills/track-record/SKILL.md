@@ -27,7 +27,7 @@ The user's data lives in `~/track-record/`:
 - `digests/YYYY-MM.md`: the monthly update of one month.
 - `case/YYYY-MM.md`: the raise or promotion case for the review of that month, for the manager. `case/YYYY-MM-prep.md` is the user's private prep for it. `case/YYYY-MM-form.md` holds the user's answers to the company's review form for that review.
 - `criteria.md`: the company's review criteria, in the format of `assets/criteria-template.md`.
-- `no-review-nudge`: an empty file that silences the review reminder of Claude Code for good. Create it when the user asks to stop that reminder.
+- `no-review-nudge`: an empty file that silences the review reminder of Claude Code and Codex for good. Create it when the user asks to stop that reminder.
 
 Where no folder persists (claude.ai), return each entry in a code block, named with its month file, for the user to paste there, and work without `criteria.md`.
 
