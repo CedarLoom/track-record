@@ -26,6 +26,8 @@ claude plugin eval . --tag write --allow-tools Write Edit --scaffold --ablation 
 
 The first run asks you to trust the plugin; `--trust-plugin` answers it in a run without a terminal. Each case runs 3 times, and every run and LLM grader spends model usage on your account. Results go to `evals/results/`, which git ignores. The evals run only this way, on your own credential, not in CI.
 
+Before you merge the release pull request of release-please, run both commands when `skills/` changed since the last release.
+
 ## Cases
 
 Each mode under Modes in `skills/track-record/SKILL.md` has a folder `evals/<mode>/`, and the other log cases have `evals/log-check-in/`, `evals/log-keeps/` and `evals/log-vault/`:
