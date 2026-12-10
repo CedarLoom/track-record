@@ -2,7 +2,7 @@
 
 Write a monthly update from the month's wins that the user's manager can forward unchanged.
 
-1. Take the month as `YYYY-MM` from the user, else the current month. Read `~/track-record/wins/YYYY-MM.md`. Read `~/track-record/criteria.md` when it exists. Where no folder persists, ask the user to paste the month file. When the month file is missing or has no entry of Type `win`, say so, suggest `/track-record log` and stop.
+1. Take the month as `YYYY-MM` from the user, else the current month. Read `<data>/wins/YYYY-MM.md`. Read `<data>/criteria.md` when it exists. Where no folder persists, ask the user to paste the month file. When the month file is missing or has no entry of Type `win`, say so, suggest `/track-record log` and stop.
 2. Draft 3 to 5 bullets from the month's wins. With fewer than 3 wins, write one bullet per win and tell the user the update is short.
    - Pick the wins with the strongest Result. With `criteria.md`, prefer wins whose Criteria it lists. One bullet may combine wins of the same work, but not below 3 bullets while the month has 3 or more wins.
    - Lead with the outcome, from Result. Then credit the user's own part in the first person, from My part. Name the team only where the entry does.
@@ -23,6 +23,6 @@ Write a monthly update from the month's wins that the user's manager can forward
    The one ask.
    ```
 
-5. Save it to `~/track-record/digests/YYYY-MM.md`, and create the folder when missing. When the file exists, show the existing file and replace it only after the user confirms. Where no folder persists, return the digest in a code block named `digests/YYYY-MM.md` instead.
+5. Save it to `<data>/digests/YYYY-MM.md`, and create the folder when missing. When the file exists, show the existing file and replace it only after the user confirms. Where no folder persists, return the digest in a code block named `digests/YYYY-MM.md` instead.
 
    Show the user the digest as written. With a note, tell them their manager can forward everything above "Note to my manager" unchanged, and that the note is for the manager alone. Without one, tell them their manager can forward the whole digest unchanged.

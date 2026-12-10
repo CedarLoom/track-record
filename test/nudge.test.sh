@@ -2,10 +2,12 @@
 # Tests hooks/nudge.sh against fixture homes: the missing wins folder, both sides of the 7-day boundary,
 # a linked wins folder, an empty one, and the review reminder: both sides of the 14-day and 3-win
 # thresholds, wins dated before and on the last review, Windows line endings, month files without a
-# final newline, and its silence file. Antigravity's wrapper prints each reminder as a user_markdown step and
-# prints {} when no reminder is due.
+# final newline, and its silence file. TRACK_RECORD_HOME moves the data folder, and the reminders name it
+# encoded for JSON, its silence file quoted for the shell. Antigravity's wrapper prints each reminder as a
+# user_markdown step and prints {} when no reminder is due.
 set -eu
 export TZ=UTC
+unset TRACK_RECORD_HOME
 hooks="$(cd "$(dirname "$0")/.." && pwd)/hooks"
 nudge="$hooks/nudge.sh"
 tmp="$(mktemp -d)"
@@ -111,6 +113,29 @@ check "$tmp/far" "$reminder" "a review in 15 days prints the weekly reminder"
 review_home "$tmp/silenced" 14 0 win
 touch "$tmp/silenced/track-record/no-review-nudge"
 check "$tmp/silenced" "$reminder" "the silence file turns the review reminder off"
+
+# Each HOME below would print another line or none, so each output shows the folder the hook read.
+export TRACK_RECORD_HOME="$tmp/say \"hi\"\\there"
+check "$tmp/fresh" '{"systemMessage": "track-record: no record yet. Ask your agent to log a win from your notes into '"$tmp"'/say \"hi\"\\there/wins/."}' \
+  "TRACK_RECORD_HOME without a wins folder prints the first-run hint with that folder escaped"
+export TRACK_RECORD_HOME="$tmp/thin/track-record"
+check "$tmp/fresh" "{\"systemMessage\": \"track-record: review on $(day 14) and fewer than 3 wins logged since the last one. Ask your agent to log this week's wins into $TRACK_RECORD_HOME/wins/. Silence this for good: touch '$TRACK_RECORD_HOME/no-review-nudge'\"}" \
+  "TRACK_RECORD_HOME with a thin record before a review prints the review reminder with that folder"
+# A folder named with an apostrophe, a tab and a trailing newline, linked to the thin record.
+export TRACK_RECORD_HOME="$tmp/o'brien$(printf '\t')x
+"
+ln -s "$tmp/thin/track-record" "$TRACK_RECORD_HOME"
+check "$tmp/fresh" "{\"systemMessage\": \"track-record: review on $(day 14) and fewer than 3 wins logged since the last one. Ask your agent to log this week's wins into $tmp/o'brien\\u0009x\\u000a/wins/. Silence this for good: touch '$tmp/o'\\\\''brien\\u0009x\\u000a/no-review-nudge'\"}" \
+  "TRACK_RECORD_HOME with an apostrophe and control characters prints them encoded for JSON and the shell"
+export TRACK_RECORD_HOME="$tmp/fresh/track-record"
+check "$tmp/stale" "" "TRACK_RECORD_HOME with a fresh record prints nothing"
+export TRACK_RECORD_HOME="$tmp/stale/track-record"
+check "$tmp/fresh" '{"systemMessage": "track-record: nothing logged in 7 days. Ask your agent to log what you did this week into '"$TRACK_RECORD_HOME"'/wins/."}' \
+  "TRACK_RECORD_HOME with a stale record prints the weekly reminder with that folder"
+export TRACK_RECORD_HOME="$tmp/say \"hi\"\\there"
+check "$tmp/fresh" '{"injectSteps": [{"systemMessage": {"systemMessage": "", "metadata": {"user_markdown": "track-record: no record yet. Ask your agent to log a win from your notes into '"$tmp"'/say \"hi\"\\there/wins/."}}}]}' \
+  "Antigravity: TRACK_RECORD_HOME without a wins folder shows the first-run hint with that folder escaped" "$hooks/antigravity.sh"
+unset TRACK_RECORD_HOME
 
 antigravity="$hooks/antigravity.sh"
 check "$tmp/missing" '{"injectSteps": [{"systemMessage": {"systemMessage": "", "metadata": {"user_markdown": "track-record: no record yet. Ask your agent to log a win from your notes into ~/track-record/wins/."}}}]}' \

@@ -10,7 +10,7 @@ Draft wins from the user's own merged pull requests. The user gives each result.
    ```
 
    When it returns 100, tell the user the list may be incomplete and suggest a shorter period.
-3. Read the existing month files of the period in `~/track-record/wins/`. Drop each pull request whose link is already the Source of an entry. With none left, say so and stop.
+3. Read the existing month files of the period in `<data>/wins/`. Drop each pull request whose link is already the Source of an entry. With none left, say so and stop.
 4. List the rest, one line each: merge date (the local date of `closedAt`), repository, title and link. In the same message, ask which ones to record and, for each, the effect it had. Neither the title nor the description is a result: a pull request without an answer from the user gets no Result.
 5. Run step 1 and steps 3 to 6 of `references/log.md` with the chosen pull requests and the user's answers as the notes.
    - Date: the merge date.

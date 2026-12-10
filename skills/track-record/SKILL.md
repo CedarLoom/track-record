@@ -1,6 +1,6 @@
 ---
 name: track-record
-description: Keeps a record of the user's wins at work as Markdown files in ~/track-record/. Use for /track-record <mode>, when the user wants to log a win, praise or ask from rough notes, or when they want a monthly update from their wins.
+description: Keeps a record of the user's wins at work as Markdown files in a local folder, ~/track-record/ unless TRACK_RECORD_HOME names another. Use for /track-record <mode>, when the user wants to log a win, praise or ask from rough notes, or when they want a monthly update from their wins.
 ---
 
 # track-record
@@ -22,7 +22,7 @@ Without a mode, run `log` when the user gives notes to record or nothing at all.
 
 ## Data folder
 
-The user's data lives in `~/track-record/`:
+The user's data lives in the data folder, written `<data>/` in this skill and its references. The data folder is the folder in `TRACK_RECORD_HOME`, or `~/track-record/` when that environment variable is unset or empty. Read the variable with a shell tool, such as `printenv TRACK_RECORD_HOME`, before the first path. Without a shell tool, the data folder is `~/track-record/`. Write the folder's own path in each command and file path, never `<data>` or the variable.
 
 - `wins/YYYY-MM.md`: the entries of one month, newest last.
 - `digests/YYYY-MM.md`: the monthly update of one month.
@@ -35,13 +35,13 @@ Where no folder persists (claude.ai), return each entry in a code block, named w
 
 ## First run
 
-When `~/track-record/` does not exist, show this disclaimer before anything else, then create the folder. Where no folder persists, show it once per conversation.
+When the data folder does not exist, show this disclaimer before anything else, then create the folder. Where no folder persists, show it once per conversation.
 
 > track-record helps you write down your own work. It is not legal, HR or career advice, and an entry is only as accurate as the notes behind it. In a coding agent, your files stay on your computer, but the agent sends what it reads to its model provider. On claude.ai, your notes and entries stay in the conversation, which claude.ai stores, and in the files you paste them into. Log only what your employer allows: keep out what it treats as confidential, such as customer data and unreleased plans.
 
 ## Criteria setup
 
-When a mode other than `criteria` is chosen and `~/track-record/criteria.md` does not exist, offer once per conversation to set up the review criteria with `/track-record criteria`. On a yes, run `criteria` first, then the chosen mode; otherwise run the chosen mode alone. `log` works without `criteria.md`. Where no folder persists, skip the offer.
+When a mode other than `criteria` is chosen and `<data>/criteria.md` does not exist, offer once per conversation to set up the review criteria with `/track-record criteria`. On a yes, run `criteria` first, then the chosen mode; otherwise run the chosen mode alone. `log` works without `criteria.md`. Where no folder persists, skip the offer.
 
 ## Honesty rules
 

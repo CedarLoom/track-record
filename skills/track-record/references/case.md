@@ -1,12 +1,12 @@
 # case
 
-Build a raise or promotion case, or answers to the company's review form, from dated wins. A case writes two files: `~/track-record/case/<period>.md`, the page the manager can take upward, and `~/track-record/case/<period>-prep.md`, the user's private prep. A form writes `~/track-record/case/<period>-form.md`, the user's answers to copy into the form.
+Build a raise or promotion case, or answers to the company's review form, from dated wins. A case writes two files: `<data>/case/<period>.md`, the page the manager can take upward, and `<data>/case/<period>-prep.md`, the user's private prep. A form writes `<data>/case/<period>-form.md`, the user's answers to copy into the form.
 
 - Every claim about the user's work cites a dated win as `YYYY-MM-DD Title`, and says no more than the win's Result and My part lines. The job scope the user states is their own word and cites no win.
 - The manager page holds no gap, timing, script, fallback ask or verdict: those go to the prep file alone.
 - The skill supplies no pay numbers. Pay data and the asked amount come from the user alone.
 
-1. Where no folder persists, tell the user this mode needs a local folder and stop. Read `assets/win-template.md`, `assets/criteria-template.md` and `~/track-record/criteria.md` when it exists.
+1. Where no folder persists, tell the user this mode needs a local folder and stop. Read `assets/win-template.md`, `assets/criteria-template.md` and `<data>/criteria.md` when it exists.
 2. Take the target and the period from the argument, as in `/track-record case promotion 2027-03`.
    - Target: `raise`, `promotion` or `form`. Without one, ask which.
    - Period: the year and month of the review the case is for, as `YYYY-MM`. Without one, take the month of the next review date after today in `criteria.md`. Without that, ask for it.
@@ -19,7 +19,7 @@ Build a raise or promotion case, or answers to the company's review form, from d
    - the ask: the amount or percent, and the date it should take effect.
 
    Use only the user's answers: invent no scope, figure, source, date or amount. Ask once more for a missing amount or start date of the ask, and for a missing source or date of a pay figure. The step is done when each item is answered or declined. An ask without both an amount and a start date stays off the page and becomes a gap; tell the user a raise case needs one. A pay figure without both a source and a date stays off the page and becomes a gap.
-4. Take the wins: the entries of Type `win` in the month files of `~/track-record/wins/`, dated up to today.
+4. Take the wins: the entries of Type `win` in the month files of `<data>/wins/`, dated up to today.
    - Raise: dated on or after the date the current pay was set. Without that date, every win.
    - Promotion: dated on or after the latest review date in `criteria.md` before the period's month. Without one, every win; tell the user so.
 
@@ -106,7 +106,7 @@ Build a raise or promotion case, or answers to the company's review form, from d
    The block of step 5 of references/challenge.md, per cited win.
    ```
 
-9. Save after the user's yes to `~/track-record/case/<period>.md` and `~/track-record/case/<period>-prep.md`, and create the folder when missing. When either file exists, show it and replace it only after the user confirms. Leave the entries in `wins/` as they are.
+9. Save after the user's yes to `<data>/case/<period>.md` and `<data>/case/<period>-prep.md`, and create the folder when missing. When either file exists, show it and replace it only after the user confirms. Leave the entries in `wins/` as they are.
 
    Tell the user the page is for the manager to take upward, and the prep file is for them alone.
 
@@ -148,6 +148,6 @@ Build a raise or promotion case, or answers to the company's review form, from d
    - YYYY-MM-DD Title: the Result. My part: the My part.
    ```
 
-6. Save after the user's yes to `~/track-record/case/<period>-form.md`, and create the folder when missing. When the file exists, show it and replace it only after the user confirms. Leave the entries in `wins/` as they are.
+6. Save after the user's yes to `<data>/case/<period>-form.md`, and create the folder when missing. When the file exists, show it and replace it only after the user confirms. Leave the entries in `wins/` as they are.
 
    Tell the user to copy each answer into the form, and that each gap is a question or criterion with no win to cite.
