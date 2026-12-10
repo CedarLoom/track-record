@@ -33,3 +33,35 @@ jobs:
           inputs: .github
       - name: Reminder hook test
         run: sh test/nudge.test.sh
+
+  # Claude Code on Windows without Git Bash runs the hook command in PowerShell. The command is valid in sh and
+  # PowerShell: sh runs nudge.sh and treats `#>` onward as a comment; PowerShell reads `# as a literal #, skips
+  # <# to #> as a block comment and discards the echo. Each PowerShell must print nothing and exit 0.
+  windows-hook:
+    if: github.repository == 'CedarLoom/track-record'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Hook command in PowerShell without sh
+        shell: pwsh
+        run: |
+          $command = (Get-Content hooks/claude-code.json -Raw | ConvertFrom-Json).hooks.SessionStart[0].hooks[0].command
+          $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot\System32\WindowsPowerShell\v1.0;$PSHOME"
+          if (Get-Command sh -ErrorAction Ignore) { throw 'sh is still on the Path' }
+          $failed = $false
+          foreach ($shell in 'powershell', 'pwsh') {
+            $out = & $shell -NoProfile -NonInteractive -EncodedCommand $encoded 2>&1 | Out-String
+            if ($LASTEXITCODE -ne 0 -or $out) {
+              Write-Output "FAIL: $shell exited $LASTEXITCODE and printed '$out'"
+              $failed = $true
+            } else {
+              Write-Output "ok: $shell prints nothing and exits 0"
+            }
+          }
+          if ($failed) { exit 1 }
