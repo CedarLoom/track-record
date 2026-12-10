@@ -24,18 +24,9 @@ claude plugin eval . --tag write --allow-tools Write Edit --scaffold --ablation 
 - `--no-publish` keeps the HTML report on your machine.
 - `--case <case>` runs the cases whose name matches, such as `log` or `'log*'` for the log cases. Run log-keeps with the write command.
 
-The first run asks you to trust the plugin; `--trust-plugin` answers it in a run without a terminal. Each case runs 3 times, and every run and LLM grader spends model usage on your account. Results go to `evals/results/`, which git ignores.
+The first run asks you to trust the plugin; `--trust-plugin` answers it in a run without a terminal. Each case runs 3 times, and every run and LLM grader spends model usage on your account. Results go to `evals/results/`, which git ignores. The evals run only this way, on your own credential, not in CI.
 
-## CI
-
-The workflow `.github/workflows/evals.yml` runs both commands with `--trust-plugin` on manual dispatch and on each update of the release pull request of release-please, not on other pull requests. release-please updates its pull request after each merge to main that adds a changelog entry (`feat`, `fix`, `perf`, `revert` or a breaking change), so each of those merges starts a run. Other merges start none: when one changed `skills/` after the last update, dispatch the workflow on main before you merge the release pull request.
-
-- Runs: one per case (`--runs 1`).
-- Threshold: 1. The job fails when any grader of a case fails.
-- Cost ceiling: 2 USD for the read and the write cases together, as Claude Code estimates it at list price. The write cases get what the read cases left. Claude Code checks the ceiling before each case starts, so a run can pass it by the one case in flight. The job summary shows the cost of each command and their total; a command that is cancelled or times out writes no result, and its spend is missing there.
-- Models: `claude-sonnet-5-5` runs the cases and grades the rubrics.
-- Results: the JSON result of each command, kept as the run's artifact `eval-results`.
-- API key: the repository secret `ANTHROPIC_API_KEY`. The job skips pull requests from forks.
+Before you merge the release pull request of release-please, run both commands when `skills/` changed since the last release.
 
 ## Cases
 
