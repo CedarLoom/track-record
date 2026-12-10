@@ -2,8 +2,8 @@
 # Tests hooks/nudge.sh against fixture homes: the missing wins folder, both sides of the 7-day boundary,
 # a linked wins folder, an empty one, and the review reminder: both sides of the 14-day and 3-win
 # thresholds, wins dated before and on the last review, Windows line endings, month files without a
-# final newline, and its silence file. Antigravity's wrapper prints each reminder as an injected step and
-# passes silence through.
+# final newline, and its silence file. Antigravity's wrapper prints each reminder as a user_markdown step and
+# prints {} when no reminder is due.
 set -eu
 export TZ=UTC
 hooks="$(cd "$(dirname "$0")/.." && pwd)/hooks"
@@ -113,9 +113,12 @@ touch "$tmp/silenced/track-record/no-review-nudge"
 check "$tmp/silenced" "$reminder" "the silence file turns the review reminder off"
 
 antigravity="$hooks/antigravity.sh"
-check "$tmp/missing" "{\"injectSteps\": [{\"systemMessage\": $hint}]}" \
-  "Antigravity: missing wins folder prints the first-run hint as a step" "$antigravity"
-check "$tmp/thin" "{\"injectSteps\": [{\"systemMessage\": $review}]}" "Antigravity: the review reminder prints as a step" "$antigravity"
-check "$tmp/fresh" "" "Antigravity: a fresh record prints nothing" "$antigravity"
+check "$tmp/missing" '{"injectSteps": [{"systemMessage": {"systemMessage": "", "metadata": {"user_markdown": "track-record: no record yet. Ask your agent to log a win from your notes into ~/track-record/wins/."}}}]}' \
+  "Antigravity: missing wins folder shows the first-run hint" "$antigravity"
+check "$tmp/stale" '{"injectSteps": [{"systemMessage": {"systemMessage": "", "metadata": {"user_markdown": "track-record: nothing logged in 7 days. Ask your agent to log what you did this week into ~/track-record/wins/."}}}]}' \
+  "Antigravity: a stale record shows the weekly reminder" "$antigravity"
+check "$tmp/thin" "{\"injectSteps\": [{\"systemMessage\": {\"systemMessage\": \"\", \"metadata\": {\"user_markdown\": \"track-record: review on $(day 14) and fewer than 3 wins logged since the last one. Ask your agent to log this week's wins into ~/track-record/wins/. Silence this for good: touch ~/track-record/no-review-nudge\"}}}]}" \
+  "Antigravity: a thin record before a review shows the review reminder" "$antigravity"
+check "$tmp/fresh" "{}" "Antigravity: a fresh record prints {}" "$antigravity"
 
 exit "$failed"
