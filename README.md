@@ -36,7 +36,7 @@ Claude app: download [track-record.zip](https://github.com/CedarLoom/track-recor
 
 ## Reminders
 
-In Claude Code and Codex, the plugin checks your record when a new session starts and shows at most one line:
+In Claude Code, and in Codex on macOS and Linux, the plugin checks your record when a new session starts and shows at most one line:
 
 - When `~/track-record/wins/` does not exist yet, a hint to log your first win.
 - When a review date in `~/track-record/criteria.md` is 14 days away or less and fewer than 3 wins are dated on or after the last review date before today, or in all when none is listed, a reminder of that review that asks you to log this week's wins. Create the file `~/track-record/no-review-nudge` to silence it for good.
