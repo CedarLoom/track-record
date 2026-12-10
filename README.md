@@ -45,6 +45,7 @@ Run `/track-record <mode>`:
 - `criteria`: fill `criteria.md` with your company's review criteria, from a second-brain vault or your documents.
 - `case`: build a raise or promotion case for your manager, with a private prep file, or answers to the company's review form.
 - `next`: rate the evidence for each criterion of your target level as strong, thin or missing, and suggest the next steps.
+- `brag`: collect every entry of a month, a quarter such as `2026-Q3` or a date range, else the last 6 months, into a brag document for your self-review or your manager.
 
 Without a mode, `/track-record` runs `log` when you give it notes, and otherwise lists the modes and asks which one to run.
 
@@ -80,6 +81,7 @@ Your record is plain Markdown in `~/track-record/` in your home folder, outside 
 - `wins/YYYY-MM.md`: the entries of one month.
 - `digests/YYYY-MM.md`: the update of one month.
 - `case/`: your raise or promotion cases, prep files and review form answers.
+- `brag/`: your brag documents, one per period.
 - `criteria.md`: your company's review criteria.
 
 The plugin keeps no other copy, so this folder is your only record. Deleting it deletes your record. In the Claude app, no folder persists: each entry comes back in a code block for you to paste into your own file.
