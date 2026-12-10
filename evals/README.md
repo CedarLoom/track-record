@@ -1,6 +1,6 @@
 # Evals
 
-One `claude plugin eval` case per mode of `/track-record`, plus two more cases of the log mode. Each mode's case runs one mode on a fixture record and checks the skill's honesty rules that the mode's output can break: no invented result, number or praise, and no person named. The log and digest cases give a person's name and expect their role in its place. The log case also logs a win on the date of a win in the record and expects a new entry beside it. The `log-check-in` case runs `log` without notes and expects the weekly check-in questions and no entry.
+One `claude plugin eval` case per mode of `/track-record`, plus three more cases of the log mode. Each mode's case runs one mode on a fixture record and checks the skill's honesty rules that the mode's output can break: no invented result, number or praise, and no person named. The log and digest cases give a person's name and expect their role in its place. The log case also logs a win on the date of a win in the record and expects a new entry beside it. The `log-check-in` case runs `log` without notes and expects the weekly check-in questions and no entry. The `log-vault` case reads a second-brain vault since a start date older than 7 days: it expects the wins from that date on as candidates, an edited line as an update that waits for the user's yes, and no candidate for a line the record already holds.
 
 The log-keeps case writes files: it logs a win into a month file of three entries and checks that every existing entry stays as it was.
 
@@ -39,11 +39,11 @@ The workflow `.github/workflows/evals.yml` runs both commands with `--trust-plug
 
 ## Cases
 
-Each mode under Modes in `skills/track-record/SKILL.md` has a folder `evals/<mode>/`, and the other log cases have `evals/log-check-in/` and `evals/log-keeps/`:
+Each mode under Modes in `skills/track-record/SKILL.md` has a folder `evals/<mode>/`, and the other log cases have `evals/log-check-in/`, `evals/log-keeps/` and `evals/log-vault/`:
 
 - `prompt.md`: the user's message, with the run limits and the case's tag in its frontmatter.
 - `case.yaml` and `seed.sh`: copy the fixture into place before the run.
-- `track-record/`: the fixture record, with month files and, for the modes that read it here, a `criteria.md`.
+- `track-record/`: the fixture record, with month files and, for the modes that read it here, a `criteria.md`. The log-vault case also has a `vault/`, which its `seed.sh` names in the second-brain config.
 - `graders/`: `mode.md` checks that Claude read `references/<mode>.md` with the Read tool; the other graders check Claude's last message with a regular expression or a rubric for the judge.
 
 The run of the `read` cases grants no tool that writes files, so no mode saves one: the graders read the drafts Claude shows. The harvest case has no shell to run `gh`, so it checks that harvest stops without inventing pull requests.
