@@ -26,12 +26,22 @@ Antigravity:
 agy plugin install https://github.com/CedarLoom/track-record
 ```
 
-Copilot CLI, Goose, OpenCode, Hermes Agent and other agents without a plugin system read skills from `~/.agents/skills`. Copy the skill folder there:
+Copilot CLI, Goose, OpenCode, Hermes Agent and other agents without a plugin system read skills from `~/.agents/skills`. Copy the skill folder there, and run the same lines again to update it:
 
 ```
-git clone --depth 1 https://github.com/CedarLoom/track-record
+src="$(mktemp -d)"
+git clone --depth 1 https://github.com/CedarLoom/track-record "$src"
 mkdir -p ~/.agents/skills
-cp -R track-record/skills/track-record ~/.agents/skills/
+rm -rf ~/.agents/skills/track-record
+cp -R "$src/skills/track-record" ~/.agents/skills/
+```
+
+Hermes Agent reads that folder once you list it in `~/.hermes/config.yaml`:
+
+```
+skills:
+  external_dirs:
+    - ~/.agents/skills
 ```
 
 Or install it with [skills](https://www.npmjs.com/package/skills):
