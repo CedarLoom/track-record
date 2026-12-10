@@ -46,7 +46,7 @@ The check only reads your files and never logs a win itself: a win is written on
 
 Codex, Antigravity and the Claude app show no reminder.
 
-On Windows, Claude Code runs the check in Git Bash, which comes with Git for Windows. Without Git Bash, the check cannot run, so no reminder appears and Claude Code may report a failed hook at session start.
+On Windows, Claude Code runs the check in Git Bash, which comes with Git for Windows. Without Git Bash, Claude Code runs it in PowerShell, where the check skips itself: no reminder appears and no hook error.
 
 ## Disclaimer
 
